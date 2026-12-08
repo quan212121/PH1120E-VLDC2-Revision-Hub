@@ -1,0 +1,418 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage{mathptmx}
+\usepackage[vietnamese,english]{babel}
+\usepackage[a4paper,top=2.2cm,bottom=2.2cm,left=2.5cm,right=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{float}
+\usepackage{needspace}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{setspace}
+\usepackage{tikz}
+\usepackage{ifthen}
+\usepackage[hidelinks]{hyperref}
+\usetikzlibrary{arrows.meta,calc,shapes.geometric}
+
+\onehalfspacing
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\captionsetup{font=small,labelfont=bf}
+\renewcommand{\arraystretch}{1.25}
+
+\newcommand{\resistor}[2]{%
+  \draw (#1) -- ++(0.18,0)
+    -- ++(0.08,0.12) -- ++(0.12,-0.24) -- ++(0.12,0.24)
+    -- ++(0.12,-0.24) -- ++(0.12,0.24) -- ++(0.12,-0.24)
+    -- ++(0.12,0.24) -- ++(0.08,-0.12) -- (#2);
+}
+\newcommand{\capacitor}[2]{%
+  \draw (#1) -- ++(0.42,0);
+  \draw ($(#1)+(0.42,-0.22)$) -- ($(#1)+(0.42,0.22)$);
+  \draw ($(#1)+(0.58,-0.22)$) -- ($(#1)+(0.58,0.22)$);
+  \draw ($(#1)+(0.58,0)$) -- (#2);
+}
+\newcommand{\inductor}[2]{%
+  \draw (#1) -- ++(0,-0.1)
+    -- ++(0.15,-0.1) -- ++(0,-0.12)
+    -- ++(-0.3,-0.1) -- ++(0,-0.12)
+    -- ++(0.3,-0.1) -- ++(0,-0.12)
+    -- ++(-0.15,-0.1) -- (#2);
+}
+\begin{document}
+
+\begin{center}
+{\Large\bfseries Experiment 1:}\\[0.55cm]
+{\large MEASUREMENT OF RESISTANCE, CAPACITANCE, INDUCTANCE AND}\\
+{\large RESONANT FREQUENCIES OF RLC CIRCUIT USING OSCILLOSCOPE}
+\end{center}
+\vspace{0.65cm}
+
+Student's name: Nguyễn Hồng Quân\\
+Student's ID: 202417184\\
+Class: Global ICT 02 -- K69\\
+Group: 05
+
+\subsection*{I. Purpose of the experiment}
+\begin{itemize}[label={},leftmargin=0.8cm,itemsep=1pt]
+  \item Understand the typical oscillation circuits.
+  \item Learn to use the equipment, i.e. the function generator and oscilloscope, in electronic engineering.
+\end{itemize}
+
+\subsection*{II. Theoretical background}
+
+\textbf{1. RLC circuit}
+
+An RLC circuit (also known as a resonant circuit or a tuned circuit) is a typical
+electrical circuit consisting of a resistor ($R$), an inductor ($L$), and a
+capacitor ($C$), connected in series or in parallel (Fig.~1).
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[scale=0.9, every node/.style={font=\small}]
+  % Series circuit
+  \draw (0,0) -- (0,1.8);
+  \draw (0,1.8) -- (0.65,1.8);
+  \resistor{0.65,1.8}{1.75,1.8}
+  \node at (1.2,2.12) {$R$};
+  \draw (1.75,1.8) -- (2.55,1.8);
+  \draw (2.55,1.8) -- (2.55,1.48);
+  \inductor{2.55,1.48}{2.55,0.5}
+  \node[right] at (2.8,1.0) {$L$};
+  \draw (2.55,0.5) -- (2.55,0);
+  \draw (2.55,0) -- (1.01,0);
+  \draw (0.85,-0.22) -- (0.85,0.22);
+  \draw (1.01,-0.22) -- (1.01,0.22);
+  \draw (0.85,0) -- (0,0);
+  \node at (1.85,-0.35) {$C$};
+  \draw (0,0.62) -- (0,1.18);
+  \draw (-0.12,1.18) -- (0.12,1.18);
+  \draw (-0.12,0.62) -- (0.12,0.62);
+  \node[left] at (-0.18,0.9) {$E$};
+  \node[below] at (1.25,-0.8) {(a) Series RLC circuit};
+
+  % Parallel circuit
+  \begin{scope}[xshift=5.1cm]
+    \draw (0,1.8) -- (2.8,1.8);
+    \draw (0,0) -- (2.8,0);
+    \draw (0,0) -- (0,0.62);
+    \draw (0,1.18) -- (0,1.8);
+    \draw (-0.12,1.18) -- (0.12,1.18);
+    \draw (-0.12,0.62) -- (0.12,0.62);
+    \node[left] at (-0.18,0.9) {$E$};
+
+    \draw (0.75,1.8) -- (0.75,1.58)
+      -- (0.61,1.48) -- (0.89,1.38) -- (0.61,1.28)
+      -- (0.89,1.18) -- (0.61,1.08) -- (0.89,0.98)
+      -- (0.75,0.88) -- (0.75,0);
+    \node[left] at (0.48,1.18) {$R$};
+
+    \draw (1.65,1.8) -- (1.65,1.24);
+    \draw (1.43,1.24) -- (1.87,1.24);
+    \draw (1.43,1.08) -- (1.87,1.08);
+    \draw (1.65,1.08) -- (1.65,0);
+    \node[left] at (1.43,1.16) {$C$};
+
+    \draw (2.5,1.8) -- (2.5,1.55);
+    \inductor{2.5,1.55}{2.5,0.55}
+    \draw (2.5,0.55) -- (2.5,0);
+    \node[right] at (2.72,1.0) {$L$};
+    \node[below] at (1.15,-0.8) {(b) Parallel RLC circuit};
+  \end{scope}
+\end{tikzpicture}
+\caption{Series (left) and parallel (right) RLC circuits.}
+\end{figure}
+
+RLC circuits have many applications, particularly in oscillating circuits and
+in radio and communication engineering. A resonant circuit contains a power
+source and resonator. The two common configurations are series RLC and
+parallel RLC. Resonant frequency and damping factor are used to characterize
+the response of the circuit.
+
+The undamped resonance or natural angular frequency of an LC circuit is
+\begin{equation}
+\omega_0 = \frac{1}{\sqrt{LC}}. \tag{1}
+\end{equation}
+In hertz, the natural frequency becomes
+\begin{equation}
+f_0 = \frac{\omega_0}{2\pi}
+    = \frac{1}{2\pi\sqrt{LC}}. \tag{2}
+\end{equation}
+Resonance occurs in an RLC circuit when the inductive and capacitive
+impedances cancel. For ideal components, $Z_L=j\omega L$ and
+$Z_C=1/(j\omega C)$, so the resonance condition is
+\begin{equation}
+Z_L + Z_C = 0. \tag{3}
+\end{equation}
+The damping factor for a series RLC circuit is
+\begin{equation}
+\beta = \frac{R}{2L}, \tag{4}
+\end{equation}
+and for a parallel RLC circuit it is
+\begin{equation}
+\beta = \frac{1}{2RC}. \tag{5}
+\end{equation}
+
+\textbf{2. Resultant signal formed by two perpendicular oscillations}
+
+If an alternating voltage
+$U_y=U_{0y}\cos(\omega_y t+\varphi)$ is applied to the $Y$ plates and another
+voltage $U_x=U_{0x}\cos(\omega_x t)$ is applied to the $X$ plates
+simultaneously, the bright line on the screen represents the resultant motion
+of two perpendicular oscillations:
+\begin{equation}
+x=K_xU_x=x_0\cos(\omega_x t), \qquad
+y=K_yU_y=y_0\cos(\omega_y t+\varphi).
+\end{equation}
+When $\omega_x=\omega_y$ (frequency ratio $n=1$), the trace is described by
+\begin{equation}
+\left(\frac{x}{x_0}\right)^2+
+\left(\frac{y}{y_0}\right)^2-
+2\frac{xy}{x_0y_0}\cos\varphi
+=\sin^2\varphi.
+\end{equation}
+
+Depending on the phase difference, the trace may be a straight line, a circle,
+or an ellipse. A straight line is obtained for $\varphi=0$ or $\pi$ and
+corresponds to a resistive circuit. A circle is obtained for a phase difference
+of $\pi/2$ when the two amplitudes are equal, as in the measurement of $L$ or
+$C$ with a suitable reference resistance. Resistance is identified by the
+straight-line trace. An arbitrary phase difference produces an oblique ellipse;
+near resonance the inductive and capacitive reactances cancel and the trace
+becomes a straight line.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[scale=0.95]
+  \foreach \x in {0,3,6} {
+    \draw[gray!45] (\x,0) rectangle ++(2,2);
+    \foreach \i in {1,...,9} {
+      \draw[gray!25] ({\x+0.2*\i},0) -- ({\x+0.2*\i},2);
+      \draw[gray!25] (\x,{0.2*\i}) -- ({\x+2},{0.2*\i});
+    }
+    \draw[gray!70,->] ({\x+1},0.08) -- ({\x+1},1.92);
+    \draw[gray!70,->] ({\x+0.08},1) -- ({\x+1.92},1);
+  }
+  \draw[blue,very thick] (0.45,0.45) -- (1.55,1.55);
+  \draw[blue,very thick] (4,1) ellipse (0.48 and 0.72);
+  \draw[blue,very thick,rotate around={-35:(7,1)}]
+    (7,1) ellipse (0.78 and 0.24);
+  \node[font=\small] at (1,-0.35) {(a)};
+  \node[font=\small] at (4,-0.35) {(b)};
+  \node[font=\small] at (7,-0.35) {(c)};
+\end{tikzpicture}
+\caption{Typical oscilloscope traces produced by two perpendicular oscillations.}
+\end{figure}
+
+\subsection*{III. Experimental results}
+\textbf{1. Measurement of unknown resistance, capacitance and inductance}
+
+\textbf{1.1. Resistance}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{c c c}
+\toprule
+Trial & $f$ (\textit{Hz}) & $R_0=R_x$ ($\Omega$) \\
+\midrule
+1 & 100 & 544 \\
+2 & 140 & 549 \\
+3 & 180 & 557 \\
+\bottomrule
+\end{tabular}
+\caption{Measured resistance values.}
+\end{table}
+
+\textbf{1.2. Capacitance}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{c c c}
+\toprule
+Trial & $f$ (\textit{Hz}) & $Z_C$ ($\Omega$) \\
+\midrule
+1 & 1000 & 245 \\
+2 & 1500 & 173 \\
+3 & 2000 & 122 \\
+\bottomrule
+\end{tabular}
+\caption{Measured capacitive reactance values.}
+\end{table}
+
+\textbf{1.3. Inductance}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{c c c}
+\toprule
+Trial & $f$ (\textit{Hz}) & $Z_L$ ($\Omega$) \\
+\midrule
+1 & 10000 & 59 \\
+2 & 15000 & 77 \\
+3 & 20000 & 106 \\
+\bottomrule
+\end{tabular}
+\caption{Measured inductive reactance values.}
+\end{table}
+
+\Needspace{10\baselineskip}
+\textbf{2. Determination of resonant frequencies of RLC circuit}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{c c c c}
+\toprule
+Configuration & Trial 1 ($\mathrm{kHz}$) & Trial 2 ($\mathrm{kHz}$) & Trial 3 ($\mathrm{kHz}$) \\
+\midrule
+Parallel RLC & 6.440 & 6.544 & 6.602 \\
+Series RLC & 6.303 & 6.458 & 6.445 \\
+\bottomrule
+\end{tabular}
+\caption{Measured resonant frequencies.}
+\end{table}
+
+\newpage
+\subsection*{IV. Data analysis}
+
+\textbf{1. Measurement of unknown resistance, capacitance and inductance}
+
+The $\Delta$ values below are the standard deviations of the three readings,
+calculated using the convention in the reference report.
+
+\textbf{1.1. Resistance}
+\begin{align*}
+\bar{R}_x
+  &= \frac{\sum_{i=1}^{3}R_{xi}}{3}
+   = \frac{544+549+557}{3}
+   = 550\ \Omega,\\
+\Delta R_x
+  &= \sqrt{\frac{(544-550)^2+(549-550)^2+(557-550)^2}{3\times3}}
+   = 3.09\ \Omega
+   \approx 3\ \Omega.
+\end{align*}
+Hence,
+\[
+R_x = 550 \pm 3\ \Omega.
+\]
+
+\textbf{1.2. Capacitance}
+
+The capacitance is calculated from $C_x=1/(2\pi fZ_C)$.
+For the three measurements,
+\[
+C_{x1}=6.496\times10^{-7}\ \mathrm{F},\quad
+C_{x2}=6.133\times10^{-7}\ \mathrm{F},\quad
+C_{x3}=6.523\times10^{-7}\ \mathrm{F}.
+\]
+\begin{align*}
+\bar{C}_x
+  &= \frac{\sum_{i=1}^{3}C_{xi}}{3}
+   = \frac{6.496+6.133+6.523}{3}\times10^{-7}
+   = 6.384\times10^{-7}\ \mathrm{F},\\
+\Delta C_x
+  &= \sqrt{\frac{(6.496-6.384)^2+(6.133-6.384)^2+
+      (6.523-6.384)^2}{3\times3}}\times10^{-7}
+   = 0.103\times10^{-7}\ \mathrm{F}
+   \approx 0.10\times10^{-7}\ \mathrm{F}.
+\end{align*}
+Hence,
+\[
+C_x = (6.38 \pm 0.10)\times10^{-7}\ \mathrm{F}.
+\]
+
+\textbf{1.3. Inductance}
+
+The inductance is calculated from $L_x=Z_L/(2\pi f)$.
+For the three measurements,
+\[
+L_{x1}=9.390\times10^{-4}\ \mathrm{H},\quad
+L_{x2}=8.170\times10^{-4}\ \mathrm{H},\quad
+L_{x3}=8.435\times10^{-4}\ \mathrm{H}.
+\]
+\begin{align*}
+\bar{L}_x
+  &= \frac{\sum_{i=1}^{3}L_{xi}}{3}
+   = \frac{9.390+8.170+8.435}{3}\times10^{-4}
+   = 8.665\times10^{-4}\ \mathrm{H},\\
+\Delta L_x
+  &= \sqrt{\frac{(9.390-8.665)^2+(8.170-8.665)^2+
+      (8.435-8.665)^2}{3\times3}}\times10^{-4}
+   = 0.303\times10^{-4}\ \mathrm{H}
+   \approx 0.3\times10^{-4}\ \mathrm{H}.
+\end{align*}
+Hence,
+\[
+L_x = (8.7 \pm 0.3)\times10^{-4}\ \mathrm{H}.
+\]
+
+\textbf{2. Determination of resonant frequencies of RLC circuit}
+
+\textbf{2.1. Series RLC circuit}
+\begin{align*}
+\bar{f}_{s}
+  &= \frac{\sum_{i=1}^{3}f_{si}}{3}
+   = \frac{6.303+6.458+6.445}{3}
+   = 6.402\ \mathrm{kHz},\\
+\Delta f_s
+  &= \sqrt{\frac{(6.303-6.402)^2+(6.458-6.402)^2+
+      (6.445-6.402)^2}{3\times3}}
+   = 0.0405\ \mathrm{kHz}
+   \approx 0.04\ \mathrm{kHz}.
+\end{align*}
+Hence,
+\[
+f_s = 6.40 \pm 0.04\ \mathrm{kHz}.
+\]
+
+\textbf{2.2. Parallel RLC circuit}
+\begin{align*}
+\bar{f}_{p}
+  &= \frac{\sum_{i=1}^{3}f_{pi}}{3}
+   = \frac{6.440+6.544+6.602}{3}
+   = 6.529\ \mathrm{kHz},\\
+\Delta f_p
+  &= \sqrt{\frac{(6.440-6.529)^2+(6.544-6.529)^2+
+      (6.602-6.529)^2}{3\times3}}
+   = 0.0387\ \mathrm{kHz}
+   \approx 0.04\ \mathrm{kHz}.
+\end{align*}
+Hence,
+\[
+f_p = 6.53 \pm 0.04\ \mathrm{kHz}.
+\]
+
+\textbf{2.3. Theoretical result and comparison}
+
+The theoretical resonant frequency is
+\[
+f_{\mathrm{theoretical}}=\frac{1}{2\pi\sqrt{\bar{L}_x\bar{C}_x}}
+=\frac{1}{2\pi\sqrt{(8.665\times10^{-4})(6.384\times10^{-7})}}
+=6.767\ \mathrm{kHz}.
+\]
+The uncertainty is propagated from the measured inductance and capacitance:
+\begin{align*}
+\Delta f_{\mathrm{theoretical}}
+  &= f_{\mathrm{theoretical}}
+     \sqrt{\left(\frac{1}{2}\frac{\Delta L_x}{\bar{L}_x}\right)^2+
+            \left(\frac{1}{2}\frac{\Delta C_x}{\bar{C}_x}\right)^2}\\
+  &= 6.767
+     \sqrt{\left(\frac{1}{2}\frac{0.3}{8.7}\right)^2+
+            \left(\frac{1}{2}\frac{0.10}{6.38}\right)^2}\\
+  &= 0.129\ \mathrm{kHz}
+   \approx 0.13\ \mathrm{kHz}.
+\end{align*}
+Hence,
+\[
+f_{\mathrm{theoretical}} = 6.77 \pm 0.13\ \mathrm{kHz}.
+\]
+The theoretical value is about $3.6\%$ above the measured parallel-resonance
+mean and $5.7\%$ above the series-resonance mean. Component tolerances,
+measurement uncertainty, and non-ideal resistance may explain these
+differences.
+
+\end{document}

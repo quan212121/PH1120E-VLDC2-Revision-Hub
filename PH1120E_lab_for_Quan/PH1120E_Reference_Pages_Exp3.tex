@@ -1,0 +1,364 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage{mathptmx}
+\usepackage[vietnamese,english]{babel}
+\usepackage[a4paper,top=2.2cm,bottom=2.2cm,left=2.5cm,right=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{float}
+\usepackage{needspace}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{setspace}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepackage{ifthen}
+\usepackage[hidelinks]{hyperref}
+\usetikzlibrary{arrows.meta,calc,shapes.geometric}
+\pgfplotsset{compat=1.18}
+
+\onehalfspacing
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\captionsetup{font=small,labelfont=bf}
+\renewcommand{\arraystretch}{1.25}
+
+\newcommand{\resistor}[2]{%
+  \draw (#1) -- ++(0.18,0)
+    -- ++(0.08,0.12) -- ++(0.12,-0.24) -- ++(0.12,0.24)
+    -- ++(0.12,-0.24) -- ++(0.12,0.24) -- ++(0.12,-0.24)
+    -- ++(0.12,0.24) -- ++(0.08,-0.12) -- (#2);
+}
+\newcommand{\capacitor}[2]{%
+  \draw (#1) -- ++(0.42,0);
+  \draw ($(#1)+(0.42,-0.22)$) -- ($(#1)+(0.42,0.22)$);
+  \draw ($(#1)+(0.58,-0.22)$) -- ($(#1)+(0.58,0.22)$);
+  \draw ($(#1)+(0.58,0)$) -- (#2);
+}
+\newcommand{\inductor}[2]{%
+  \draw (#1) -- ++(0,-0.1)
+    -- ++(0.15,-0.1) -- ++(0,-0.12)
+    -- ++(-0.3,-0.1) -- ++(0,-0.12)
+    -- ++(0.3,-0.1) -- ++(0,-0.12)
+    -- ++(-0.15,-0.1) -- (#2);
+}
+\newcommand{\labphoto}[2]{%
+  \begin{figure}[H]
+  \centering
+  \IfFileExists{./\detokenize{#1}}{%
+    \includegraphics[width=0.95\textwidth,height=9cm,keepaspectratio]{./\detokenize{#1}}%
+  }{%
+    \fbox{\parbox[c][6cm][c]{0.85\textwidth}{\centering
+      Insert photo for this experiment\\[0.4cm]
+      Upload as \texttt{\detokenize{#1}}}}%
+  }
+  \caption{#2}
+  \end{figure}
+}
+\begin{document}
+
+\begin{center}
+{\Large\bfseries Experiment 3:}\\[0.55cm]
+{\large INDUCTOR AND FREE OSCILLATION IN RLC CIRCUIT}
+\end{center}
+\vspace{0.65cm}
+
+Student's name: Nguyễn Hồng Quân\\
+Student's ID: 202417184\\
+Class: Global ICT 02 -- K69\\
+Group: 05
+
+\subsection*{I. Experiment motivations}
+\begin{itemize}[label={},leftmargin=0.8cm,itemsep=1pt]
+  \item Investigate the current in the RL circuit to determine the resistance and
+        inductance of a coil (with and without a core).
+  \item Investigate the current, natural frequency, and energy dissipation in
+        the RLC circuit.
+\end{itemize}
+
+\subsection*{II. Theoretical background}
+
+\textbf{1. Inductor and RL circuit}
+
+An inductor is a two-terminal element that stores energy in its magnetic field;
+in practice it is a coil of wire. If a current $i(t)$ flows through the
+inductor, the voltage across it is proportional to the rate of change of the
+current,
+\begin{equation}
+v_L = L\,\frac{\mathrm{d}i(t)}{\mathrm{d}t}, \tag{1}
+\end{equation}
+where $L$ is the inductance, measured in henry (H). Because the wire of a real
+coil always has some resistance, a wound coil connected to a source $V_S$
+behaves as the series RL circuit of Fig.~1. Applying Kirchhoff's voltage law
+around the loop gives
+\begin{equation}
+V_S = V_L + V_R = L\,\frac{\mathrm{d}i}{\mathrm{d}t} + iR. \tag{2}
+\end{equation}
+
+When the source is removed and the loop is short-circuited, the current decays
+exponentially,
+\begin{equation}
+i(t) = I_0\,e^{-t/\tau}, \qquad \tau = \frac{L}{R}, \tag{3}
+\end{equation}
+where $I_0$ is the current at $t=0$ and $\tau$ is the time constant of the
+circuit. Taking the natural logarithm of Eq.~(3),
+\begin{equation}
+\ln i(t) = -\frac{R}{L}\,t + \ln I_0. \tag{4}
+\end{equation}
+Equation~(4) is linear in $t$ with slope $S=R/L$; therefore, once the slope has
+been measured, the inductance follows as
+\begin{equation}
+L = \frac{R}{S} = \frac{V_S/I_0}{S} = \frac{V_S}{I_0\,S},
+\qquad R_L = \frac{V_S}{I_0}. \tag{5}
+\end{equation}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[scale=0.9, every node/.style={font=\small}]
+  \draw (0,0) -- (0,1.8);
+  \draw (0,1.8) -- (0.65,1.8);
+  \resistor{0.65,1.8}{1.75,1.8}
+  \node at (1.2,2.12) {$R_L$};
+  \draw (1.75,1.8) -- (2.55,1.8);
+  \draw (2.55,1.8) -- (2.55,1.48);
+  \inductor{2.55,1.48}{2.55,0.5}
+  \node[right] at (2.8,1.0) {$L$};
+  \draw (2.55,0.5) -- (2.55,0);
+  \draw (2.55,0) -- (0,0);
+  \draw (0,0.62) -- (0,1.18);
+  \draw (-0.12,1.18) -- (0.12,1.18);
+  \draw (-0.12,0.62) -- (0.12,0.62);
+  \node[left] at (-0.18,0.9) {$V_S$};
+\end{tikzpicture}
+\caption{Series RL circuit formed by the coil, where $R_L$ is the resistance of
+the winding and $L$ the inductance.}
+\end{figure}
+
+\textbf{2. Free oscillation of the RLC circuit}
+
+Because the internal resistance of the inductor is not negligible, an LC
+circuit must in reality be treated as an RLC circuit. With no external source
+the Kirchhoff voltage rule becomes
+\begin{equation}
+L\,\frac{\mathrm{d}^2 i}{\mathrm{d}t^2} + R\,\frac{\mathrm{d}i}{\mathrm{d}t}
++ \frac{i}{C} = 0. \tag{6}
+\end{equation}
+For small resistance the solution describes a damped oscillation,
+\begin{equation}
+i(t) = I_0\,e^{-\gamma t}\cos(\omega t), \tag{7}
+\end{equation}
+where the decay coefficient is
+\begin{equation}
+\gamma = \frac{R}{2L}, \tag{8}
+\end{equation}
+and the natural angular frequency of the LC oscillator is
+\begin{equation}
+\omega^2 = \frac{1}{LC}
+\qquad\Longrightarrow\qquad
+f = \frac{1}{2\pi\sqrt{LC}}. \tag{9}
+\end{equation}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[scale=0.9, every node/.style={font=\small}]
+  % Series RLC
+  \draw (0,0) -- (0,1.8);
+  \draw (0,1.8) -- (0.65,1.8);
+  \resistor{0.65,1.8}{1.75,1.8}
+  \node at (1.2,2.12) {$R$};
+  \draw (1.75,1.8) -- (2.55,1.8);
+  \draw (2.55,1.8) -- (2.55,1.48);
+  \inductor{2.55,1.48}{2.55,0.5}
+  \node[right] at (2.8,1.0) {$L$};
+  \draw (2.55,0.5) -- (2.55,0);
+  \draw (2.55,0) -- (1.01,0);
+  \draw (0.85,-0.22) -- (0.85,0.22);
+  \draw (1.01,-0.22) -- (1.01,0.22);
+  \draw (0.85,0) -- (0,0);
+  \node at (1.85,-0.35) {$C$};
+  \draw (0,0.62) -- (0,1.18);
+  \draw (-0.12,1.18) -- (0.12,1.18);
+  \draw (-0.12,0.62) -- (0.12,0.62);
+  \node[left] at (-0.18,0.9) {$V_S$};
+\end{tikzpicture}
+\caption{Series RLC circuit. When the source is switched off the circuit
+oscillates freely with damping produced by $R$.}
+\end{figure}
+
+\textbf{3. Energy in the RLC circuit}
+
+As the current oscillates, energy is exchanged between the magnetic field of the
+inductor,
+\begin{equation}
+U_L = \frac{1}{2}L\,i^2, \tag{10}
+\end{equation}
+and the electric field of the capacitor,
+\begin{equation}
+U_C = \frac{1}{2}C\,V^2. \tag{11}
+\end{equation}
+The total energy is the sum
+\begin{equation}
+U = U_L + U_C = \frac{1}{2}L\,i^2 + \frac{1}{2}C\,V^2. \tag{12}
+\end{equation}
+This energy is gradually lost as heat in the resistor at the rate $i^2R$; the
+larger the resistance, the more rapidly the energy disappears through ohmic
+(Joule) heating.
+
+\subsection*{III. Experimental result}
+
+\textbf{1. Resistance and inductance of the coil}
+
+\textbf{a. Without core:}
+
+\labphoto{image3_1.png}{Free decay of the current in the RL circuit (without core).}
+
+\[
+V_S = 1.00\ (V), \qquad I_0 = 0.11\ (A), \qquad \text{Slope}\ S = 1118.338
+\]
+
+The resistance of the coil:
+\begin{equation*}
+R_L = \frac{V_S}{I_0} = \frac{1.00}{0.11} = 9.09\ (\Omega)
+\end{equation*}
+
+The coil inductance:
+\begin{equation*}
+L_{w/o} = \frac{V_S}{I_0 \times S}
+= \frac{9.09}{0.11 \times 1118.338}
+= 8.14 \times 10^{-3}\ (H)
+\end{equation*}
+
+\textbf{b. With core:}
+
+\labphoto{image3_2.png}{Free decay of the current in the RL circuit (with core).}
+
+\[
+V_S = 1.00\ (V), \qquad I_0 = 0.11\ (A), \qquad \text{Slope}\ S = 253.4715
+\]
+
+The resistance of the coil:
+\begin{equation*}
+R_L = \frac{V_S}{I_0} = \frac{1.00}{0.11} = 9.09\ (\Omega)
+\end{equation*}
+
+The coil inductance:
+\begin{equation*}
+L_{w/o} = \frac{V_S}{I_0 \times S}
+= \frac{9.09}{0.11 \times 253.4715}
+= 38.6 \times 10^{-3}\ (H)
+\end{equation*}
+
+\textbf{Explanation:} After putting the core inside the coil, the coil's
+inductance is significantly increased from $8.14\ \mathrm{mH}$ to
+$38.6\ \mathrm{mH}$. This phenomenon occurred because the core has higher
+permeability than air, so the magnetic fields can be transferred through the
+core easier, thus increasing the coil inductance.
+
+\textbf{2. Free oscillation of the RLC circuit}
+
+\textbf{a. Frequency:}
+
+\labphoto{image3_3.png}{Damped oscillation of the current in the RLC circuit.}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|c|c|c|}
+\hline
+Trials & T (s) & f (Hz) \\
+\hline
+1 & 0.0018 & 555.56 \\
+\hline
+2 & 0.0018 & 555.56 \\
+\hline
+3 & 0.0017 & 588.24 \\
+\hline
+\end{tabular}
+\end{table}
+
+\underline{Period T calculations:}
+
+We have:
+\begin{equation*}
+\bar{T} = \frac{T_1 + T_2 + T_3}{3}
+= \frac{0.0018 + 0.0018 + 0.0017}{3}
+= 1.77 \times 10^{-3}\ (s)
+\end{equation*}
+\begin{equation*}
+\Delta T = S.D. = \frac{s.d.}{\sqrt{N}}
+= \sqrt{\frac{(\bar{T}-T_1)^2 + (\bar{T}-T_2)^2 + (\bar{T}-T_3)^2}{3 \times 3}}
+= 0.03 \times 10^{-3}\ (s)
+\end{equation*}
+Hence,
+\begin{equation*}
+T = \bar{T} \pm \Delta T = (1.77 \pm 0.03) \times 10^{-3}
+\end{equation*}
+
+\underline{Uncertainty of the period $T$:} $\Delta T = 0.03 \times 10^{-3}\ (s)$,
+so $T = (1.77 \pm 0.03) \times 10^{-3}\ (s)$.
+
+\underline{Frequency f:}
+
+We have:
+\begin{equation*}
+f_{measured} = \frac{1}{\bar{T}} = 565\ (Hz)
+\end{equation*}
+
+\underline{Uncertainty of the frequency $f$:} since $f = 1/T$, the relative
+uncertainty of $f$ equals the relative uncertainty of $T$:
+\begin{equation*}
+\Delta f = f_{measured} \times \frac{\Delta T}{\bar{T}}
+= 565 \times \frac{0.03}{1.77} \approx 10\ (Hz)
+\end{equation*}
+Hence,
+\begin{equation*}
+f_{measured} = 565 \pm 10\ (Hz)
+\end{equation*}
+
+\underline{Theoretical calculation:}
+
+We have:
+\begin{equation*}
+L_{w/o} = 8.14 \times 10^{-3}\ (H), \qquad C = 10 \times 10^{-6}\ (F)
+\end{equation*}
+\begin{equation*}
+f_{prediction} = \frac{1}{2\pi\sqrt{L \times C}} = 558\ (Hz)
+\end{equation*}
+
+\underline{Comparison:}
+\begin{equation*}
+|f_{measured} - f_{prediction}| = |565 - 558| = 7\ (Hz)
+< \Delta f_{measured} = 10\ (Hz)
+\end{equation*}
+The difference between measured and predicted frequencies is smaller than the
+experimental uncertainty, indicating that within uncertainty the measured
+frequency agrees with the theoretical value.
+
+\textbf{b. Energy:}
+
+\labphoto{image3_4.png}{Stored energy $U_C$, $U_L$ and total energy $U$ versus time.}
+
+The total energy in RLC circuit:
+\begin{equation*}
+U = U_C + U_L = \frac{1}{2} \times C \times V^2 + \frac{1}{2} \times L \times I^2
+\end{equation*}
+
+\subsection*{IV. Conclusion}
+
+The free decay of the current in the RL circuit was exponential, and from the
+slope of the $\ln i$--$t$ graph the resistance of the coil was found to be
+$R_L = 9.09\ \Omega$. The inductance of the coil was $8.14\ \mathrm{mH}$ without
+a core and increased to $38.6\ \mathrm{mH}$ when a metal core was inserted, an
+effect explained by the higher magnetic permeability of the core, which
+increases the flux linkage for a given current. For the RLC circuit the mean
+period was $T=(1.77\pm0.03)\times10^{-3}\ \mathrm{s}$, giving
+$f_{\mathrm{measured}}=565\pm10\ \mathrm{Hz}$, in agreement with the value
+$f_{\mathrm{predicted}}=558\ \mathrm{Hz}$ computed from $L$ and $C$ (the
+difference of $7\ \mathrm{Hz}$ is smaller than the uncertainty). The oscillation
+is damped: the total energy $U=\tfrac12 Li^2+\tfrac12 CV^2$ decreases with time
+as it is dissipated as Joule heat in the resistance at the rate $i^2R$.
+
+\end{document}

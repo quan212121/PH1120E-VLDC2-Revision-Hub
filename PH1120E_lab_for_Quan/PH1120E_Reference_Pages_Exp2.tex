@@ -1,0 +1,385 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage{mathptmx}
+\usepackage[vietnamese,english]{babel}
+\usepackage[a4paper,top=2.2cm,bottom=2.2cm,left=2.5cm,right=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{float}
+\usepackage{needspace}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{setspace}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepackage{ifthen}
+\usepackage[hidelinks]{hyperref}
+\usetikzlibrary{arrows.meta,calc,shapes.geometric}
+\pgfplotsset{compat=1.18}
+
+\onehalfspacing
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\captionsetup{font=small,labelfont=bf}
+\renewcommand{\arraystretch}{1.25}
+
+\newcommand{\coil}[1]{%
+  \draw[thick,blue!60!black] (#1,0) ellipse (0.10 and 0.80);
+}
+\begin{document}
+
+\begin{center}
+{\Large\bfseries Experiment 2:}\\[0.55cm]
+{\large MEASUREMENT OF MAGNETIC FIELD INSIDE A SOLENOID}\\
+{\large WITH FINITE LENGTH}
+\end{center}
+\vspace{0.65cm}
+
+Student's name: Nguyễn Hồng Quân\\
+Student's ID: 202417184\\
+Class: Global ICT 02 -- K69\\
+Group: 05
+
+\subsection*{I. Purpose of the experiment}
+\begin{itemize}[label={},leftmargin=0.8cm,itemsep=1pt]
+  \item Observe how the magnetic field changes as the probe moves along the
+        axis of a finite solenoid.
+  \item Study the relationship between the magnetic field and the current
+        flowing through the solenoid.
+  \item Compare the experimental data with the values predicted by the
+        Biot--Savart law for a finite solenoid.
+\end{itemize}
+
+\subsection*{II. Theoretical background}
+
+\textbf{1. Magnetic field of a finite solenoid}
+
+A solenoid consists of a conducting wire wound into a tight helix and carrying
+a current $I$. In the limiting case of an infinitely long, uniformly wound
+solenoid the field inside is homogeneous and equals $B=\mu_0\mu_r n I$, while
+outside it vanishes almost everywhere. Any real coil, however, has a finite
+length $\ell$, so the field reaches its maximum value at the centre and falls
+off towards both ends (Fig.~1).
+
+Consider a solenoid with $N$ turns, length $\ell$ (turn density $n=N/\ell$)
+and radius $r$. The magnetic-flux density on the axis at a point $P$ lying a
+distance $x$ from the left end is obtained by integrating the contribution of
+every turn with the Biot--Savart law:
+\begin{equation}
+B(x)=\frac{\mu_0\mu_r n I_0}{2}\bigl(\cos\gamma_1-\cos\gamma_2\bigr),
+\qquad n=\frac{N}{\ell},
+\end{equation}
+where $\gamma_1$ and $\gamma_2$ are the half-angles under which the two ends
+of the solenoid are seen from $P$ (Fig.~1):
+\begin{equation}
+\cos\gamma_1=\frac{x}{\sqrt{r^2+x^2}},\qquad
+\cos\gamma_2=-\frac{\ell-x}{\sqrt{r^2+(\ell-x)^2}}.
+\end{equation}
+After substitution these relations yield the formula applied in the
+calculations below:
+\begin{equation}
+B(x)=\frac{\mu_0\mu_r N I_0}{2\ell}
+\left[
+\frac{x}{\sqrt{r^2+x^2}}+\frac{\ell-x}{\sqrt{r^2+(\ell-x)^2}}
+\right]. \tag{1}
+\end{equation}
+At the midpoint ($x=\ell/2$) the two terms are identical, whereas at either
+end ($x=0$ and $x=\ell$) the field is exactly half the central value:
+\begin{equation}
+B(\ell/2)=\frac{\mu_0\mu_r N I_0}{2\sqrt{r^2+(\ell/2)^2}},\qquad
+B(0)=B(\ell)=\frac{\mu_0\mu_r N I_0}{2\sqrt{r^2+\ell^2}}.
+\end{equation}
+
+\textbf{2. Note on the current convention}
+
+The value displayed by the ammeter is the effective (RMS) current $I$ delivered
+by the AC source. Because Eq.~(1) is written for the peak (amplitude) current,
+the quantity
+\begin{equation}
+I_0=\sqrt{2}\,I
+\end{equation}
+is used in all numerical computations.
+
+\textbf{3. Relative difference}
+
+The agreement between measurement and theory is quantified by the relative
+difference
+\begin{equation}
+\delta=\frac{\lvert B_{\mathrm{exp}}-B_{\mathrm{th}}\rvert}{B_{\mathrm{th}}}
+\times100\%.
+\end{equation}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[scale=0.95,>=Latex]
+  % axis
+  \draw[gray,-{Latex[length=2mm]}] (-0.9,0) -- (8.7,0)
+    node[below right]{\small $x$};
+  % coils
+  \foreach \i in {0,...,10} {
+    \coil{0.4+0.6*\i}
+  }
+  % radius
+  \draw[{Latex[length=2mm]}-{Latex[length=2mm]},red] (2.5,0) -- (2.5,0.80)
+    node[midway,right,black]{\small $r$};
+  % length
+  \draw[{Latex[length=2mm]}-{Latex[length=2mm]}] (0.4,-1.35) -- (7.0,-1.35)
+    node[midway,below]{\small $\ell$};
+  \draw[dashed,gray] (0.4,0) -- (0.4,-1.35);
+  \draw[dashed,gray] (7.0,0) -- (7.0,-1.35);
+  % point P
+  \fill (4.6,0) circle (1.3pt) node[below=1pt]{\small $P(x)$};
+  % gamma lines
+  \draw[dashed,gray] (4.6,0) -- (0.4,0.80);
+  \draw[dashed,gray] (4.6,0) -- (7.0,0.80);
+  \node[left] at (2.05,0.42) {\small $\gamma_1$};
+  \node[right] at (6.15,0.42) {\small $\gamma_2$};
+  % field lines inside
+  \draw[->,green!50!black] (3.4,0.35) -- (4.6,0.35);
+  \draw[->,green!50!black] (3.4,-0.35) -- (4.6,-0.35);
+\end{tikzpicture}
+\caption{Geometry of a finite solenoid of length $\ell$, radius $r$ and $N$
+turns, showing the point $P(x)$ and the angles $\gamma_1$, $\gamma_2$ used in
+Eq.~(1).}
+\end{figure}
+
+\subsection*{III. Experimental results}
+
+\textbf{1. Magnetic field versus position, $B(x)$}
+
+With the current kept constant at $I=0.1\ \mathrm{A}$, the probe was moved
+along the axis from $x=0$ to $x=30\ \mathrm{cm}$ in steps of $1\ \mathrm{cm}$
+and the corresponding magnetic field was recorded.
+
+\begin{table}[H]
+\centering
+\begin{tabular}{c c c c c c}
+\toprule
+$x$ (cm) & $B$ (mT) & $x$ (cm) & $B$ (mT) & $x$ (cm) & $B$ (mT) \\
+\midrule
+0  & 0.25 & 11 & 0.54 & 21 & 0.53 \\
+1  & 0.40 & 12 & 0.54 & 22 & 0.53 \\
+2  & 0.47 & 13 & 0.54 & 23 & 0.53 \\
+3  & 0.50 & 14 & 0.54 & 24 & 0.53 \\
+4  & 0.51 & 15 & 0.54 & 25 & 0.52 \\
+5  & 0.52 & 16 & 0.54 & 26 & 0.51 \\
+6  & 0.53 & 17 & 0.54 & 27 & 0.50 \\
+7  & 0.53 & 18 & 0.54 & 28 & 0.47 \\
+8  & 0.53 & 19 & 0.54 & 29 & 0.40 \\
+9  & 0.53 & 20 & 0.54 & 30 & 0.25 \\
+10 & 0.54 &    &      &    &      \\
+\bottomrule
+\end{tabular}
+\caption{Measured magnetic field $B(x)$ at $I=0.1\ \mathrm{A}$.}
+\end{table}
+
+\textbf{2. Magnetic field versus current, $B(I)$}
+
+The probe was placed at the centre ($x=15\ \mathrm{cm}$) and the current was
+increased from $0.20\ \mathrm{A}$ to $0.62\ \mathrm{A}$, the magnetic field
+being read at each value of $I$.
+
+\begin{table}[H]
+\centering
+\begin{tabular}{c c}
+\toprule
+Current $I$ (A) & Magnetic field $B$ (mT) \\
+\midrule
+0.20 & 0.97 \\
+0.26 & 1.20 \\
+0.32 & 1.43 \\
+0.38 & 1.71 \\
+0.44 & 1.95 \\
+0.50 & 2.22 \\
+0.56 & 2.48 \\
+0.62 & 2.75 \\
+\bottomrule
+\end{tabular}
+\caption{Measured magnetic field $B(I)$ at $x=15\ \mathrm{cm}$.}
+\end{table}
+
+\textbf{3. Measurements for the theory--experiment comparison}
+
+To confront the finite-solenoid model with the experiment, the field was
+recorded at three positions ($x=0$, $15$ and $30\ \mathrm{cm}$) for a current
+of $I=0.4\ \mathrm{A}$.
+
+\begin{table}[H]
+\centering
+\begin{tabular}{c c c}
+\toprule
+Current $I$ (A) & Position $x$ (cm) & Measured $B$ (mT) \\
+\midrule
+0.40 & 0  & 0.83 \\
+0.40 & 15 & 1.77 \\
+0.40 & 30 & 0.97 \\
+\bottomrule
+\end{tabular}
+\caption{Measured fields used for the comparison with theory.}
+\end{table}
+
+\subsection*{IV. Data analysis}
+
+\textbf{1. Dependence of the magnetic field on position}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.82\textwidth, height=6.4cm,
+  xlabel={Position $x$ (cm)},
+  ylabel={Magnetic flux density $B$ (mT)},
+  xmin=0, xmax=30, ymin=0.2, ymax=0.6,
+  grid=both, grid style={gray!25},
+  legend pos=south east, legend style={font=\small},
+  tick label style={font=\small}, label style={font=\small},
+]
+\addplot[red, thick, smooth]
+  coordinates {
+  (0,0.25) (1,0.40) (2,0.47) (3,0.50) (4,0.51) (5,0.52) (6,0.53)
+  (7,0.53) (8,0.53) (9,0.53) (10,0.54) (11,0.54) (12,0.54) (13,0.54)
+  (14,0.54) (15,0.54) (16,0.54) (17,0.54) (18,0.54) (19,0.54) (20,0.54)
+  (21,0.53) (22,0.53) (23,0.53) (24,0.53) (25,0.52) (26,0.51) (27,0.50)
+  (28,0.47) (29,0.40) (30,0.25)};
+\addlegendentry{Fitted curve}
+\addplot[only marks, mark=*, mark size=1.6pt, blue]
+  coordinates {
+  (0,0.25) (1,0.40) (2,0.47) (3,0.50) (4,0.51) (5,0.52) (6,0.53)
+  (7,0.53) (8,0.53) (9,0.53) (10,0.54) (11,0.54) (12,0.54) (13,0.54)
+  (14,0.54) (15,0.54) (16,0.54) (17,0.54) (18,0.54) (19,0.54) (20,0.54)
+  (21,0.53) (22,0.53) (23,0.53) (24,0.53) (25,0.52) (26,0.51) (27,0.50)
+  (28,0.47) (29,0.40) (30,0.25)};
+\addlegendentry{Measured data}
+\end{axis}
+\end{tikzpicture}
+\caption{Measured magnetic field $B(x)$ at $I=0.1\ \mathrm{A}$ and the fitted
+position dependence.}
+\end{figure}
+
+\textbf{Comment.} As one moves from the left end towards the middle, the field
+climbs quickly and then stays roughly flat over the central region
+($x\approx7$--$24\ \mathrm{cm}$), before dropping again near the right end.
+The curve is essentially symmetric around $x=15\ \mathrm{cm}$, as expected for
+a finite solenoid. The central plateau sits at about $0.54\ \mathrm{mT}$,
+whereas both ends read $0.25\ \mathrm{mT}$ -- approximately one half of the
+central value, matching the prediction of Eq.~(1).
+
+\textbf{2. Dependence of the magnetic field on current}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.82\textwidth, height=6.4cm,
+  xlabel={Current $I$ (A)},
+  ylabel={Magnetic flux density $B$ (mT)},
+  xmin=0.15, xmax=0.65, ymin=0.8, ymax=3.0,
+  grid=both, grid style={gray!25},
+  legend pos=north west, legend style={font=\small},
+  tick label style={font=\small}, label style={font=\small},
+]
+\addplot[red, thick, domain=0.15:0.65, samples=2]
+  {4.2599*x+0.0921};
+\addlegendentry{Linear best fit}
+\addplot[only marks, mark=*, mark size=1.6pt, blue]
+  coordinates {
+  (0.20,0.97) (0.26,1.20) (0.32,1.43) (0.38,1.71)
+  (0.44,1.95) (0.50,2.22) (0.56,2.48) (0.62,2.75)};
+\addlegendentry{Measured data}
+\end{axis}
+\end{tikzpicture}
+\caption{Measured magnetic field $B(I)$ at $x=15\ \mathrm{cm}$ with its linear
+regression line.}
+\end{figure}
+
+The measured points are aligned almost perfectly along a straight line. A
+least-squares linear regression yields
+\[
+B = 4.26\,I + 0.09\ \ (\mathrm{mT}),
+\qquad R^2 = 0.9993,
+\]
+showing that the magnetic-flux density grows proportionally to the current,
+with a slope of roughly $4.26\ \mathrm{mT/A}$. Since the circuit resistance is
+kept fixed, the current follows $I=V/R$, so the field is likewise expected to
+be linear in the applied voltage $V$. No voltage readings or resistance values
+were recorded during the experiment, so the graph is plotted against the
+directly measured current rather than a reconstructed voltage scale. The small
+positive intercept ($0.09\ \mathrm{mT}$) is comparable with the reading
+uncertainty and therefore has no physical meaning.
+
+\textbf{3. Theoretical magnetic field and comparison}
+
+For a finite solenoid the axial field is described by Eq.~(1). The following
+parameter values were used in the calculation:
+\[
+N=750\ \text{turns},\quad \ell=0.300\ \mathrm{m},\quad
+r=0.0202\ \mathrm{m},\quad \mu_r\approx1,\quad
+\mu_0=4\pi\times10^{-7}\ \mathrm{T\,m/A}.
+\]
+The turn density is therefore
+\[
+n=\frac{N}{\ell}=\frac{750}{0.300}=2500\ \mathrm{turns/m}.
+\]
+With the AC-current convention, for $I=0.4\ \mathrm{A}$ the peak current reads
+\[
+I_0=\sqrt{2}\,I=\sqrt{2}\,(0.40)=0.5657\ \mathrm{A}.
+\]
+Inserting these numbers into Eq.~(1) gives
+\[
+B_{\mathrm{th}}(0)=0.8866\ \mathrm{mT},\qquad
+B_{\mathrm{th}}(15\ \mathrm{cm})=1.7613\ \mathrm{mT},\qquad
+B_{\mathrm{th}}(30\ \mathrm{cm})=0.8866\ \mathrm{mT}.
+\]
+The relative difference $\delta=\lvert B_{\mathrm{exp}}-B_{\mathrm{th}}
+\rvert/B_{\mathrm{th}}\times100\%$ is listed in Table~4.
+
+\begin{table}[H]
+\centering
+\begin{tabular}{c c c c}
+\toprule
+$x$ (cm) & $B_{\mathrm{th}}$ (mT) & $B_{\mathrm{exp}}$ (mT) & Difference (\%) \\
+\midrule
+0  & 0.8866 & 0.83 & 6.39 \\
+15 & 1.7613 & 1.77 & 0.49 \\
+30 & 0.8866 & 0.97 & 9.41 \\
+\bottomrule
+\end{tabular}
+\caption{Comparison of calculated and directly measured magnetic fields at
+$I=0.4\ \mathrm{A}$.}
+\end{table}
+
+\textbf{Comment.} The relative differences amount to about
+$6.39\%$, $0.49\%$ and $9.41\%$ at $x=0$, $15$ and $30\ \mathrm{cm}$. The
+closest agreement is obtained at the centre, where the field is most uniform,
+whereas the largest deviations appear near the ends, where the field varies
+rapidly with position and is therefore most sensitive to how accurately the
+probe is located. At $x=0$ the measured value lies slightly below the
+theoretical one, while at $x=30\ \mathrm{cm}$ it is slightly above; such an
+asymmetry could be caused by a small probe misalignment or by small
+differences between the real coil geometry and the idealised model. Other
+factors that may contribute to the discrepancies are the calibration of the
+magnetic-field sensor and the uncertainty in the current-measurement
+convention.
+
+\subsection*{V. Conclusion}
+
+The position scan carried out at $I=0.1\ \mathrm{A}$ reveals an essentially
+flat field in the middle of the solenoid and a clear fall-off towards both
+ends; the profile is roughly symmetric about the centre, with the end values
+($0.25\ \mathrm{mT}$) close to one half of the central value
+($0.54\ \mathrm{mT}$). The variation of the field with the current at
+$x=15\ \mathrm{cm}$ is very nearly linear, with a slope of
+$4.26\ \mathrm{mT/A}$ ($R^2=0.9993$). The finite-solenoid model of Eq.~(1)
+predicts $0.8866$, $1.7613$ and $0.8866\ \mathrm{mT}$ at $x=0$, $15$ and
+$30\ \mathrm{cm}$, to be compared with the measured $0.83$, $1.77$ and
+$0.97\ \mathrm{mT}$. The experimental data reproduce the expected qualitative
+behaviour of a finite solenoid and agree very well with the theoretical curve
+at the centre; the main sources of uncertainty are deviations of the real coil
+from the ideal geometry, probe positioning and alignment, sensor calibration
+and the current-measurement convention.
+
+\end{document}

@@ -1,0 +1,321 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage{mathptmx}
+\usepackage[vietnamese,english]{babel}
+\usepackage[a4paper,top=2.2cm,bottom=2.2cm,left=2.5cm,right=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{float}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{setspace}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+\usetikzlibrary{calc}
+
+\onehalfspacing
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\captionsetup{font=small,labelfont=bf}
+\renewcommand{\arraystretch}{1.25}
+
+\newcommand{\labphoto}[2]{%
+  \begin{figure}[H]
+  \centering
+  \IfFileExists{./#1}{%
+    \includegraphics[width=0.72\textwidth,height=6cm,keepaspectratio]{./#1}%
+  }{%
+    \fbox{\parbox[c][4.4cm][c]{0.68\textwidth}{\centering
+      Insert photo for this experiment\\[0.4cm]
+      Upload as \texttt{#1}}}%
+  }
+  \caption{#2}
+  \end{figure}
+}
+
+\begin{document}
+
+\begin{center}
+{\Large\bfseries Experiment 5}\\[0.4cm]
+{\large INVESTIGATION OF TRANSMISSION OF EM WAVES (MICROWAVES)}
+\end{center}
+\vspace{0.6cm}
+
+\noindent
+\begin{minipage}[t]{0.78\textwidth}
+Full name: Nguyễn Hồng Quân\\
+Student ID: 202417184\\
+Class: ICT-02 K69\\
+Group: 05
+\end{minipage}
+
+\subsection*{I. Purpose of the experiment}
+To evaluate qualitative and quantitative results for the transmission and
+reception of microwaves.
+
+\subsection*{II. Theoretical background}
+Microwaves are electromagnetic radio waves with frequencies of approximately
+$1$--$30\ \mathrm{GHz}$ and wavelengths on the order of centimeters. Their
+short wavelengths allow compact antennas to produce and receive narrow beams.
+In free space, frequency and wavelength are related by
+\[
+c=f\lambda,\qquad c\approx 3.00\times10^8\ \mathrm{m\,s^{-1}}.
+\]
+
+A microwave transmitter and horn antenna produce the beam, while a receiving
+horn and detector convert the received signal into a measurable output.
+The receiver's voltage reading is used to compare signal intensity as the
+distance, angle, or reflecting material changes.
+
+\subsection*{III. Experimental results}
+
+\textbf{3.1. Investigation of straight-line propagation}
+
+\textbf{Procedure.}
+\begin{enumerate}[leftmargin=1.1cm,itemsep=1pt]
+  \item I switched on the microwave transmitter and receiver.
+  \item I set the transmitter and receiver facing one another and placed the
+        receiver off the measuring rail.
+  \item I moved the receiver through a plane perpendicular to the rail while
+        keeping its horn directed toward the transmitter.
+  \item I observed the receiver output and identified the position that gave
+        the clearest reception, without recording numerical readings.
+\end{enumerate}
+
+\labphoto{la1.png}{Setup for observing straight-line microwave propagation.}
+
+\textbf{Observation.}
+The clearest reception occurred when the two horn antennas faced one another
+and their axes were aligned. Moving the receiver out of this alignment
+weakened the signal, showing that the microwave beam is directional.
+
+\textbf{3.2. Penetration of microwaves}
+
+\textbf{Procedure.}
+\begin{enumerate}[leftmargin=1.1cm,itemsep=1pt]
+  \item I set the transmitter and receiver facing one another and checked
+        the received signal with no plate between them.
+  \item I mounted the dry absorption plate in its holder and placed it
+        between the transmitter and receiver.
+  \item I set the receiver amplification to a medium level and observed the
+        signal with the plate in the beam.
+  \item I compared this observation qualitatively with the unobstructed
+        signal; I did not record numerical readings.
+\end{enumerate}
+
+\labphoto{la2.png}{Setup for observing microwave penetration through an absorption plate.}
+
+\textbf{Observation.}
+The receiver continued to detect a signal with the dry plate in the beam,
+but the reception changed compared with the unobstructed arrangement. This
+shows that the plate attenuated the transmitted microwaves.
+
+\textbf{3.3. Screening and absorption of microwaves}
+
+\textbf{Procedure.}
+\begin{enumerate}[leftmargin=1.1cm,itemsep=1pt]
+  \item I aligned the transmitter and receiver and observed the unobstructed
+        signal.
+  \item I placed the metal reflection plate between the two antennas and
+        set the amplification to a medium level.
+  \item I observed how the plate changed the reception, then replaced it
+        with the absorption plate.
+  \item I compared the signal with each plate qualitatively, without taking
+        numerical measurements.
+\end{enumerate}
+
+\labphoto{la3.png}{Setup for observing screening and absorption of microwaves.}
+
+\textbf{Observation.}
+The metal plate screened the direct beam and reflected part of the incident
+wave, while the absorption plate reduced the received signal by absorbing
+part of the microwave energy. The two plates therefore affected reception
+in different ways.
+
+\textbf{3.4. Reflection ($i=30^\circ$)}
+
+The receiving antenna was rotated through angle $\alpha$ while the incidence
+angle was fixed at $i=30^\circ$. The received voltage was recorded.
+
+\textbf{Procedure.}
+\begin{enumerate}[leftmargin=1.1cm,itemsep=1pt]
+  \item I set the incident angle to $30^\circ$ and positioned the receiver
+        to detect the reflected wave.
+  \item I rotated the receiver through the listed values of $\alpha$, from
+        $10^\circ$ to $90^\circ$ in $10^\circ$ steps.
+  \item At each angle, I read the voltage on the receiver and entered it in
+        the table.
+\end{enumerate}
+
+\labphoto{la4.png}{Reflection measurement setup with $i=30^\circ$.}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{c c}
+\toprule
+$\alpha$ ($^\circ$) & $U$ (V)\\
+\midrule
+10 & 4.05\\
+20 & 1.50\\
+30 & 1.77\\
+40 & 1.38\\
+50 & 0.52\\
+60 & 0.46\\
+70 & 0.04\\
+80 & 0.03\\
+90 & 0.02\\
+\bottomrule
+\end{tabular}
+\caption{Received voltage versus angle for reflection at $i=30^\circ$.}
+\end{table}
+
+\textbf{Observation.}
+The largest listed voltage is $4.05\ \mathrm{V}$ at $\alpha=10^\circ$.
+The reading at $\alpha=30^\circ$ is $1.77\ \mathrm{V}$; the measured values
+are reported as supplied without assuming the maximum occurs at the
+incidence angle.
+
+\textbf{Law of reflection.}
+In the reflection setup the angle of incidence was set to $i=30^\circ$.
+According to the law of reflection the reflected beam should be strongest
+when the receiver is placed at the angle of reflection equal to the angle
+of incidence, i.e. at $\alpha=30^\circ$. The measured values are reported
+as recorded; deviations from the ideal law may come from the finite width
+of the beam, the angular spread of the horn antennas, or small
+misalignments of the rails.
+
+\textbf{3.5. Refraction ($i=45^\circ$)}
+
+The incidence angle was fixed at $i=45^\circ$. The receiver was moved through
+the indicated angle $\alpha$, and the received voltage was recorded.
+
+\textbf{Procedure.}
+\begin{enumerate}[leftmargin=1.1cm,itemsep=1pt]
+  \item I placed the refracting prism in the microwave beam and set the
+        incidence angle to $45^\circ$.
+  \item I moved the receiver through the listed values of $\alpha$, from
+        $0^\circ$ to $90^\circ$ in $10^\circ$ steps.
+  \item At each angle, I read the receiver voltage and recorded it in the
+        table.
+\end{enumerate}
+
+\labphoto{la5.png}{Refraction measurement setup with $i=45^\circ$.}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{c c}
+\toprule
+$\alpha$ ($^\circ$) & $U$ (V)\\
+\midrule
+0  & 0.04\\
+10 & 0.03\\
+20 & 0.03\\
+30 & 0.53\\
+40 & 2.52\\
+50 & 4.12\\
+60 & 5.44\\
+70 & 3.70\\
+80 & 1.86\\
+90 & 0.17\\
+\bottomrule
+\end{tabular}
+\caption{Received voltage versus angle for refraction at $i=45^\circ$.}
+\end{table}
+
+\textbf{Observation.}
+The received voltage increases to a maximum of $5.44\ \mathrm{V}$ at
+$\alpha=60^\circ$, then decreases as the receiver moves farther from the
+transmitted beam. The maximum signal marks the direction of the refracted
+beam, so the angle of refraction is $j=60^\circ$.
+
+\textbf{Refractive index of the prism.}
+With the angle of incidence $i=45^\circ$ and the angle of refraction
+$j=60^\circ$, Snell's law gives
+\[
+n\sin i = \sin j
+\]
+\[
+n=\frac{\sin j}{\sin i}
+ =\frac{\sin 60^\circ}{\sin 45^\circ}
+ =\frac{0.8660}{0.7071}
+ \approx 1.22.
+\]
+The refractive index of the prism material is therefore about $1.22$.
+
+\textbf{3.6. Observation of microwave diffraction}
+
+\textbf{Procedure.}
+\begin{enumerate}[leftmargin=1.1cm,itemsep=1pt]
+  \item I placed the transmitter and receiver facing one another about
+        $80\ \mathrm{cm}$ apart and turned the receiver out of the beam until
+        the signal was clearly weaker.
+  \item I placed the single-slit plate about $20\ \mathrm{cm}$ in front of
+        the transmitter, with the slit vertically aligned, and checked
+        whether the receiver detected a signal again.
+  \item I replaced it with the cover plate and moved the probe horizontally
+        behind the plate, including through its geometrical shadow.
+  \item I observed the signal qualitatively and noted whether microwaves
+        reached the shadow region; I did not record numerical readings.
+\end{enumerate}
+
+\labphoto{la6.png}{Setup for observing microwave diffraction through a slit.}
+
+\textbf{Observation.}
+A signal remained detectable in the geometrical shadow, although it was
+weaker than in the directly illuminated region. This is consistent with
+diffraction: the wave spreads after passing through the slit. The effect is
+pronounced when the slit width is comparable to the wavelength and can be
+understood using the Huygens--Fresnel principle, in which points across the
+opening act as sources of secondary waves.
+
+\textbf{3.7. Observation of microwave interference}
+
+\textbf{Procedure.}
+\begin{enumerate}[leftmargin=1.1cm,itemsep=1pt]
+  \item I clamped the double-slit plate in the holder and centered it in the
+        microwave beam.
+  \item I placed the transmitter about $12\ \mathrm{cm}$ in front of the
+        plate and the receiver probe about $6\ \mathrm{cm}$ behind it.
+  \item I moved the probe parallel to the plane of the slits and observed
+        the receiver output at different positions.
+  \item I noted the qualitative pattern of stronger and weaker reception
+        without recording numerical readings.
+\end{enumerate}
+
+\labphoto{la7.png}{Setup for observing microwave interference with a double slit.}
+
+\textbf{Observation.}
+The detected signal varied with probe position, producing alternating
+stronger and weaker regions. These correspond qualitatively to constructive
+interference, when the waves arrive approximately in phase, and destructive
+interference, when they arrive approximately out of phase. The pattern
+demonstrates the superposition and wave-like behavior of microwaves.
+
+\textbf{3.8. Polarization of microwaves}
+
+\textbf{Procedure.}
+\begin{enumerate}[leftmargin=1.1cm,itemsep=1pt]
+  \item I placed the polarization grating in the screen holder between the
+        transmitter and receiver.
+  \item I checked the receiver signal with the grating wires horizontal,
+        then rotated the grating so that the wires were vertical.
+  \item I tilted the grating to $45^\circ$ and observed the receiver signal
+        again.
+  \item I compared the three orientations qualitatively and did not record
+        numerical measurements.
+\end{enumerate}
+
+\labphoto{la8.png}{Setup for observing microwave polarization.}
+
+\textbf{Observation.}
+The received signal depended on the orientation of the wire grating. The
+conducting wires attenuated the electric-field component parallel to them,
+while the component perpendicular to the wires was transmitted more
+effectively. At $45^\circ$, both field components were present, so the
+reception differed from the horizontal and vertical cases.
+
+\end{document}

@@ -1,0 +1,378 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage[english]{babel}
+\usepackage[a4paper,top=2.5cm,bottom=2.5cm,left=3cm,right=2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{siunitx}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{setspace}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+
+\sisetup{separate-uncertainty=true, multi-part-units=single}
+\onehalfspacing
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\captionsetup{font=small,labelfont=bf}
+
+% Placeholder for values to be filled in by hand
+\newcommand{\fillin}{\underline{\hspace{1.5cm}}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small PH1120E -- General Physics 2 Laboratory}
+\fancyhead[R]{\small Nguyễn Hồng Quân -- 202417184}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\titleformat{\section}{\normalfont\Large\bfseries}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\normalfont\large\bfseries}{\thesubsection}{0.5em}{}
+
+\begin{document}
+
+\begin{titlepage}
+\begin{center}
+{\large\bfseries HANOI UNIVERSITY OF SCIENCE AND TECHNOLOGY}\\[0.3cm]
+{\large\bfseries SCHOOL OF ENGINEERING PHYSICS}\\[0.3cm]
+{\large VIỆN VẬT LÝ KỸ THUẬT}\\[1.5cm]
+
+{\Large\bfseries GENERAL PHYSICS 2 -- LABORATORY REPORT}\\[0.3cm]
+{\large Course code: PH1120E}\\[2cm]
+
+{\LARGE\bfseries EXPERIMENT 1}\\[0.3cm]
+{\large\itshape Measurement of Resistance, Capacitance, Inductance and\\ Resonant Frequencies of an RLC Circuit using an Oscilloscope}\\[0.8cm]
+{\Huge\&}\\[0.8cm]
+{\LARGE\bfseries EXPERIMENT 5}\\[0.3cm]
+{\large\itshape Investigation of the Transmission of Electromagnetic Waves (Microwaves)}\\[2.5cm]
+
+\begin{tabular}{r l}
+\textbf{Student's name:}   & Nguyễn Hồng Quân \\[0.2cm]
+\textbf{Student ID:}        & 202417184 \\[0.2cm]
+\textbf{Class:}             & ICT-02 (K69) \\[0.2cm]
+\textbf{Laboratory group:}  & Group 1 (Experiments 1 \& 5) \\[0.2cm]
+\textbf{Course:}            & General Physics 2 (PH1120E) \\[0.2cm]
+\end{tabular}
+
+\vfill
+{\large Hanoi, 2026}
+\end{center}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+\section{Experiment 1: Measurement of Resistance, Capacitance, Inductance and Resonant Frequencies of an RLC Circuit using an Oscilloscope}
+
+\subsection{Objectives}
+\begin{itemize}[leftmargin=1.2cm]
+    \item To become familiar with the operation of the electronic oscilloscope when measuring the amplitude and the phase of AC signals.
+    \item To determine the resistance $R$, the capacitance $C$ and the inductance $L$ of circuit elements by the method of comparing the two perpendicular deflections of the electron beam (Lissajous figures).
+    \item To study the series RLC circuit and to measure its resonant frequency $f_0$, the bandwidth $\Delta f$ and the quality factor $Q$.
+\end{itemize}
+
+\subsection{Apparatus}
+\begin{itemize}[leftmargin=1.2cm]
+    \item Electronic oscilloscope (dual-trace).
+    \item Audio/function signal generator (sinusoidal output).
+    \item Decade resistor box (\emph{variable resistor $R_0$}), known value at each setting.
+    \item Capacitor box and a set of inductors (solenoids) with unknown $C$ and $L$.
+    \item Connecting wires (banana plugs / BNC cables).
+\end{itemize}
+
+\subsection{Theoretical basis}
+
+\subsubsection{Series RLC circuit -- impedance and resonance}
+For a series circuit driven by a sinusoidal voltage $v(t)=V_0\sin\omega t$ (where $\omega = 2\pi f$), the current lags or leads the voltage according to the sign of the reactance. The inductive and capacitive reactances are
+\begin{equation}
+X_L = \omega L, \qquad X_C = \frac{1}{\omega C}.
+\end{equation}
+The impedance of the circuit and its phase angle are
+\begin{equation}
+Z = \sqrt{R^2+(X_L-X_C)^2}, \qquad \tan\varphi = \frac{X_L-X_C}{R}.
+\end{equation}
+Resonance occurs when $X_L = X_C$, i.e.
+\begin{equation}
+\boxed{\omega_0 = \frac{1}{\sqrt{LC}}, \qquad f_0 = \frac{1}{2\pi\sqrt{LC}}.}
+\end{equation}
+At resonance the impedance is minimum and purely resistive ($Z_{\min}=R$), the current and the voltage are in phase, and the voltage across $R$ reaches its maximum. The sharpness of the resonance is described by the quality factor
+\begin{equation}
+Q = \frac{1}{R}\sqrt{\frac{L}{C}} = \frac{f_0}{\Delta f}, \qquad \Delta f = f_2 - f_1,
+\end{equation}
+where $f_1$ and $f_2$ are the frequencies at which the amplitude falls to $1/\sqrt{2}$ of its resonant value.
+
+\subsubsection{Measurement by the perpendicular-deflection (Lissajous) method}
+The two plate pairs of the oscilloscope produce two perpendicular deflections proportional to the two input voltages $U_x$ and $U_y$. By comparing these two signals the unknown element is determined when the trace takes a characteristic shape.
+
+\textbf{(a) Resistance.} The unknown resistor $R$ is connected in series with the decade resistor $R_0$ and a sinusoidal current $I=I_0\sin\omega t$ is driven through both; the voltages across $R_0$ and $R$ are in phase. The two perpendicular deflections add to a straight line
+\begin{equation}
+\frac{U_x}{R_0}=-\frac{U_y}{R} \quad\Longrightarrow\quad R=R_0 \ \ (\text{slope} = 45^\circ).
+\end{equation}
+Hence $R$ is read directly from $R_0$ when the trace is a straight line inclined at $45^\circ$ to the horizontal axis.
+
+\textbf{(b) Capacitance.} The capacitor $C$ is in series with $R_0$. The voltage across the capacitor lags the current by $\pi/2$, so the two perpendicular deflections trace an ellipse; it becomes a \emph{circle} when the amplitudes are equal:
+\begin{equation}
+Z_C = R_0 \quad\Longrightarrow\quad C = \frac{1}{\omega R_0} = \frac{1}{2\pi f\,R_0}.
+\end{equation}
+
+\textbf{(c) Inductance.} The inductor $L$ is in series with $R_0$. The voltage across the inductor leads the current by $\pi/2$; again the ellipse becomes a \emph{circle} when
+\begin{equation}
+Z_L = R_0 \quad\Longrightarrow\quad L = \frac{R_0}{\omega} = \frac{R_0}{2\pi f}.
+\end{equation}
+
+\subsection{Experimental procedure}
+\begin{enumerate}[leftmargin=1.2cm]
+    \item Switch on the signal generator and the oscilloscope; allow the oscilloscope to warm up and adjust the trace (brightness, focus).
+    \item \textbf{Measure $R$:} connect $R$ and $R_0$ in series to the generator; feed the voltage across $R_0$ to the $X$-channel and the voltage across $R$ to the $Y$-channel. Adjust $R_0$ until the trace is a straight line at $45^\circ$. Record $R_0=R$.
+    \item \textbf{Measure $C$:} replace $R$ by the unknown capacitor. Adjust $R_0$ until the ellipse becomes a circle, then $Z_C=R_0$. Note the frequency $f$ of the generator and compute $C$.
+    \item \textbf{Measure $L$:} replace the capacitor by the unknown inductor. Adjust $R_0$ until the ellipse becomes a circle, then $Z_L=R_0$; compute $L$.
+    \item \textbf{Measure the resonant frequency $f_0$:} assemble the series RLC circuit. Keeping the generator amplitude fixed, vary the frequency and follow the amplitude of the voltage across $R$. The frequency at which this amplitude is largest is $f_0$.
+    \item Lower and raise the frequency around $f_0$ to find $f_1$ and $f_2$, at which the amplitude equals $1/\sqrt{2}$ of the resonant value; compute $\Delta f$ and $Q$.
+    \item Repeat each measurement several times and record the values.
+\end{enumerate}
+
+\subsection{Data and results}
+
+\subsubsection{Part A -- Determination of resistance $R$}
+\renewcommand{\arraystretch}{1.3}
+\begin{table}[h]
+\centering
+\caption{Measurement of the resistance $R$ (at $f = \fillin$ Hz).}
+\begin{tabular}{c c}
+\toprule
+Trial & $R = R_0$ (\si{\ohm}) \\
+\midrule
+1 & \\
+2 & \\
+3 & \\
+\midrule
+Average & $\bar{R} = \fillin$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{Part B -- Determination of capacitance $C$}
+\begin{table}[h]
+\centering
+\caption{Measurement of the capacitance $C$ at the frequency $f = \fillin\ \si{\Hz}$.}
+\begin{tabular}{c c c}
+\toprule
+Trial & $R_0$ (\si{\ohm}) & $C=\dfrac{1}{2\pi f R_0}$ (\si{\micro\farad}) \\
+\midrule
+1 & & \\
+2 & & \\
+3 & & \\
+\midrule
+Average & & $\bar{C} = \fillin$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{Part C -- Determination of inductance $L$}
+\begin{table}[h]
+\centering
+\caption{Measurement of the inductance $L$ at the frequency $f = \fillin\ \si{\Hz}$.}
+\begin{tabular}{c c c}
+\toprule
+Trial & $R_0$ (\si{\ohm}) & $L=\dfrac{R_0}{2\pi f}$ (\si{\milli\henry}) \\
+\midrule
+1 & & \\
+2 & & \\
+3 & & \\
+\midrule
+Average & & $\bar{L} = \fillin$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{Part D -- Resonance of the series RLC circuit}
+\begin{table}[h]
+\centering
+\caption{Resonance parameters of the series RLC circuit.}
+\begin{tabular}{c c c c c c}
+\toprule
+Trial & $f_1$ (\si{\Hz}) & $f_0$ (\si{\Hz}) & $f_2$ (\si{\Hz}) & $\Delta f=f_2-f_1$ (\si{\Hz}) & $Q=f_0/\Delta f$ \\
+\midrule
+1 & & & & & \\
+2 & & & & & \\
+3 & & & & & \\
+\midrule
+Average & & & & & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Calculation and uncertainty}
+Because the measured quantities are obtained from products and quotients of directly measured values, the relative uncertainties are added. With $f$ from the generator and $C$, $L$, $f_0$ as below:
+\begin{align}
+R &= R_0 &&\Rightarrow\quad \delta R=\delta R_0=\frac{\Delta R_0}{\bar{R}_0}, \\[2pt]
+C &= \frac{1}{2\pi f R_0} &&\Rightarrow\quad \delta C=\frac{\Delta C}{\bar{C}}=\frac{\Delta f}{\bar{f}}+\frac{\Delta R_0}{\bar{R}_0}, \\[2pt]
+L &= \frac{R_0}{2\pi f} &&\Rightarrow\quad \delta L=\frac{\Delta L}{\bar{L}}=\frac{\Delta R_0}{\bar{R}_0}+\frac{\Delta f}{\bar{f}}, \\[2pt]
+f_0 &= \frac{1}{2\pi\sqrt{LC}} &&\Rightarrow\quad \delta f_0=\frac{\Delta f_0}{\bar{f}_0}=\frac{1}{2}\left(\frac{\Delta L}{\bar{L}}+\frac{\Delta C}{\bar{C}}\right), \\[2pt]
+Q &= \frac{f_0}{\Delta f} &&\Rightarrow\quad \delta Q=\frac{\Delta Q}{\bar{Q}}=\frac{\Delta f_0}{\bar{f}_0}+\frac{\Delta(\Delta f)}{\Delta f}.
+\end{align}
+The absolute uncertainties follow from $\Delta X=\bar{X}\cdot\delta X$, and the final results are written as $X=\bar{X}\pm\Delta X$ with the correct number of significant figures. The theoretical resonant frequency computed from the measured $\bar{L}$ and $\bar{C}$,
+\begin{equation}
+f_0^{\text{th}}=\frac{1}{2\pi\sqrt{\bar{L}\,\bar{C}}},
+\end{equation}
+is compared with the directly measured resonance value.
+
+\subsection{Conclusion}
+Summarise the values of $R$, $C$, $L$, $f_0$ and $Q$ together with their uncertainties, and compare the measured resonant frequency with the value predicted from $L$ and $C$. Discuss the agreement and the possible sources of error (reading errors of the oscilloscope, the internal resistance of the inductor and of the generator, and the finite precision of the decade resistor box).
+
+\newpage
+\section{Experiment 5: Investigation of the Transmission of Electromagnetic Waves (Microwaves)}
+
+\subsection{Objectives}
+\begin{itemize}[leftmargin=1.2cm]
+    \item To investigate the straight-line propagation of microwaves and their attenuation with distance.
+    \item To study the transmission (penetration) of microwaves through different materials and the absorption effect.
+    \item To verify the polarization of electromagnetic waves and the Malus law.
+    \item To measure the wavelength (and hence the frequency) of the microwave radiation.
+\end{itemize}
+
+\subsection{Apparatus}
+\begin{itemize}[leftmargin=1.2cm]
+    \item Microwave transmitter (horn antenna).
+    \item Microwave receiver with a horn antenna and a detector (crystal diode).
+    \item DC voltmeter / microammeter (to read the received signal).
+    \item Optical bench with graduated scale, rotatable holder with a protractor (goniometer).
+    \item Polarizing grating (metal wire grating).
+    \item A set of absorption plates and various materials (dry/wet absorbing plate, metal plate, dielectric plate).
+    \item Metal reflecting plate (for the standing-wave / interference measurement).
+\end{itemize}
+
+\subsection{Theoretical basis}
+
+\subsubsection{Propagation and attenuation}
+Microwaves are electromagnetic waves with wavelengths in the range $1\ \si{mm}$ to $30\ \si{cm}$ (frequencies between $300\ \si{MHz}$ and $300\ \si{GHz}$). They propagate in a straight line and, in free space, travel at the speed of light
+\begin{equation}
+c = f\lambda \quad\Longrightarrow\quad f=\frac{c}{\lambda},\qquad c=3\times10^{8}\ \si{m/s}.
+\end{equation}
+When a microwave beam passes through an absorbing medium, its intensity decreases according to Lambert's law
+\begin{equation}
+I = I_0\,e^{-kx},
+\end{equation}
+where $k$ is the absorption coefficient and $x$ the thickness of the medium. The receiver output voltage $U$ is proportional to the received intensity, so the attenuation with distance or with material thickness follows the same exponential law.
+
+\subsubsection{Polarization and Malus' law}
+The microwave emitted by the horn antenna is linearly polarized. If a linearly polarized wave of amplitude $E_0$ falls on a polarizing grating whose transmission direction makes an angle $\theta$ with the field, the transmitted field is $E=E_0\cos\theta$, so the transmitted intensity is
+\begin{equation}
+\boxed{I(\theta)=I_0\cos^2\theta.}
+\end{equation}
+This is the Malus law. It equals $I_0$ when the grating is parallel to the field and vanishes when the grating is perpendicular to it.
+
+\subsubsection{Measurement of the wavelength}
+The wavelength is measured from the standing-wave pattern produced between the transmitter and the receiver (or by reflection from a metal plate). At two successive positions of maximum (or minimum) signal, the receiver has moved by half a wavelength:
+\begin{equation}
+\lambda = 2\,\Delta d,
+\end{equation}
+where $\Delta d$ is the distance between two consecutive maxima (or minima). The frequency is then obtained from $f=c/\lambda$.
+
+\subsection{Experimental procedure}
+\begin{enumerate}[leftmargin=1.2cm]
+    \item Align the transmitter and the receiver on the same optical axis and switch on the signal.
+    \item \textbf{Attenuation with distance:} keep the transmitter fixed and move the receiver along the bench, recording the receiver voltage $U$ at a series of distances $d$ from the transmitter. Plot $U$ versus $d$.
+    \item \textbf{Penetration through materials:} place, one at a time, the different plates (absorbing plate, metal plate, dielectric plate) in the beam path and record the received voltage $U$. Compare the transmission and absorption of the materials.
+    \item \textbf{Polarization (Malus law):} place the polarizing grating between the transmitter and the receiver, rotate it step by step from $0^\circ$ to $90^\circ$, and record the received voltage $U(\theta)$ for each angle.
+    \item \textbf{Wavelength:} set up the reflecting plate and move the receiver (or the reflector) along the bench, recording the positions of the successive maxima. Determine the distance $\Delta d$ between two consecutive maxima and compute $\lambda=2\Delta d$ and $f=c/\lambda$.
+\end{enumerate}
+
+\subsection{Data and results}
+
+\subsubsection{Part A -- Received signal versus distance}
+\begin{table}[h]
+\centering
+\caption{Receiver voltage $U$ as a function of the transmitter--receiver distance $d$.}
+\begin{tabular}{c c}
+\toprule
+$d$ (\si{\cm}) & $U$ (\si{\V}) \\
+\midrule
+& \\
+& \\
+& \\
+& \\
+& \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{Part B -- Transmission through different materials}
+\begin{table}[h]
+\centering
+\caption{Received voltage for different materials placed in the beam path.}
+\begin{tabular}{c c}
+\toprule
+Material & $U$ (\si{\V}) \\
+\midrule
+Absorbing plate (dry) & \\
+Absorbing plate (wet) & \\
+Metal plate & \\
+Dielectric plate & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{Part C -- Verification of the Malus law}
+\begin{table}[h]
+\centering
+\caption{Receiver voltage $U$ versus the angle $\theta$ of the polarizing grating.}
+\begin{tabular}{c c c c}
+\toprule
+$\theta$ (deg) & $U$ (\si{\V}) & $\cos^2\theta$ & $U/\cos^2\theta$ \\
+\midrule
+0  & & & \\
+15 & & & \\
+30 & & & \\
+45 & & & \\
+60 & & & \\
+75 & & & \\
+90 & & & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{Part D -- Determination of the wavelength}
+\begin{table}[h]
+\centering
+\caption{Positions of successive intensity maxima and the corresponding wavelength.}
+\begin{tabular}{c c c c}
+\toprule
+Maximum & Position $d_k$ (\si{\mm}) & $\Delta d=d_{k+1}-d_k$ (\si{\mm}) & $\lambda=2\Delta d$ (\si{\mm}) \\
+\midrule
+1 & & & \\
+2 & & & \\
+3 & & & \\
+4 & & & \\
+\midrule
+Average & & & $\bar{\lambda}=\fillin$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Calculation and uncertainty}
+The frequency is deduced from the wavelength by $f=c/\lambda$, so the relative uncertainty of $f$ equals that of $\lambda$:
+\begin{equation}
+\delta f=\frac{\Delta f}{\bar{f}}=\frac{\Delta\lambda}{\bar{\lambda}}
+= \frac{\Delta(\Delta d)}{\Delta d},
+\qquad
+f=\bar{f}\pm\Delta f.
+\end{equation}
+For the Malus-law part, the ratio $U/\cos^2\theta$ should be constant and equal to $U_0$; plot $U$ versus $\cos^2\theta$ and verify that the experimental points lie on a straight line through the origin. For the absorption of the materials, the transmitted fraction is
+\begin{equation}
+T=\frac{I}{I_0}\times100\%,
+\end{equation}
+taking $I_0$ as the signal received with no plate in the beam path.
+
+\subsection{Conclusion}
+Summarise the behaviour of the microwave signal with distance and with the interposed materials, confirm the Malus law from the measured $U(\theta)$, and state the measured wavelength and the corresponding frequency $f=c/\lambda$. Discuss the experimental errors (the finite size of the horn antennas, reflection from surrounding objects, and the sensitivity of the detector).
+
+\end{document}

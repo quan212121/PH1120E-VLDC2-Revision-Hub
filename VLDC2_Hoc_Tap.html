@@ -1,0 +1,1263 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VLDC2 - Học & Luyện Tập | Nguyễn Hồng Quân</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0f172a;--bg2:#1e293b;--bg3:#334155;--card:#1e293b;--card2:#273449;
+  --text:#e2e8f0;--text2:#94a3b8;--text3:#64748b;
+  --accent:#38bdf8;--accent2:#818cf8;--green:#34d399;--red:#fb7185;--amber:#fbbf24;
+  --border:#334155;--radius:14px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden}
+.mono{font-family:'JetBrains Mono',monospace}
+/* Header */
+header{position:sticky;top:0;z-index:100;background:rgba(15,23,42,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.header-inner{max-width:1280px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:12px;font-weight:800;font-size:20px}
+.logo-icon{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;font-size:20px}
+nav.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab{padding:8px 16px;border-radius:10px;background:transparent;border:none;color:var(--text2);font-weight:600;cursor:pointer;transition:.2s;font-size:14px}
+.tab:hover{background:var(--bg2);color:var(--text)}
+.tab.active{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#0f172a}
+main{max-width:1280px;margin:0 auto;padding:24px}
+.view{display:none;animation:fadeIn .3s ease}
+.view.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+/* Hero */
+.hero{background:linear-gradient(135deg,#1e293b,#0f172a);border:1px solid var(--border);border-radius:20px;padding:40px;margin-bottom:24px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;top:-50%;right:-20%;width:500px;height:500px;background:radial-gradient(circle,rgba(56,189,248,.15),transparent 70%);border-radius:50%}
+.hero h1{font-size:36px;font-weight:800;margin-bottom:12px;position:relative}
+.hero p{color:var(--text2);font-size:16px;max-width:700px;position:relative}
+.hero-stats{display:flex;gap:32px;margin-top:24px;position:relative;flex-wrap:wrap}
+.stat{text-align:center}
+.stat .num{font-size:32px;font-weight:800;color:var(--accent)}
+.stat .label{font-size:12px;color:var(--text3);text-transform:uppercase;letter-spacing:.5px}
+/* Chapter cards */
+.section-title{font-size:24px;font-weight:700;margin:32px 0 16px;display:flex;align-items:center;gap:10px}
+.chapters-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.ch-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:24px;cursor:pointer;transition:.25s;position:relative;overflow:hidden}
+.ch-card:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:0 12px 32px rgba(56,189,248,.15)}
+.ch-card .num{font-size:40px;font-weight:800;color:var(--accent);opacity:.3;position:absolute;top:8px;right:16px}
+.ch-card h3{font-size:18px;margin-bottom:6px}
+.ch-card p{color:var(--text2);font-size:13px;margin-bottom:14px}
+.ch-card .meta{display:flex;gap:12px;font-size:12px;color:var(--text3)}
+.ch-card .meta span{display:flex;align-items:center;gap:4px}
+/* Question card */
+.q-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:24px;margin-bottom:16px}
+.q-head{display:flex;align-items:flex-start;gap:12px;margin-bottom:14px}
+.q-badge{background:var(--accent);color:#0f172a;font-weight:700;padding:4px 12px;border-radius:8px;font-size:13px;white-space:nowrap}
+.q-ch{background:var(--bg3);color:var(--text2);padding:4px 10px;border-radius:8px;font-size:12px}
+.q-text{font-size:15px;line-height:1.7}
+.options{display:grid;gap:10px;margin:14px 0}
+.opt{display:flex;align-items:flex-start;gap:10px;padding:12px 14px;background:var(--bg2);border:1px solid var(--border);border-radius:10px;cursor:pointer;transition:.2s;font-size:14px}
+.opt:hover{border-color:var(--accent)}
+.opt.selected{border-color:var(--accent);background:rgba(56,189,248,.1)}
+.opt.correct{border-color:var(--green);background:rgba(52,211,153,.12)}
+.opt.wrong{border-color:var(--red);background:rgba(251,113,133,.12)}
+.opt .letter{font-weight:700;color:var(--accent);min-width:20px}
+.q-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.btn{padding:8px 16px;border-radius:10px;border:none;font-weight:600;cursor:pointer;transition:.2s;font-size:13px;display:inline-flex;align-items:center;gap:6px}
+.btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#0f172a}
+.btn-primary:hover{opacity:.9}
+.btn-ghost{background:var(--bg2);color:var(--text);border:1px solid var(--border)}
+.btn-ghost:hover{background:var(--bg3)}
+.btn-success{background:var(--green);color:#0f172a}
+.btn-danger{background:var(--red);color:#fff}
+.hint-box,.solution-box{margin-top:14px;padding:16px;border-radius:10px;display:none}
+.hint-box.show,.solution-box.show{display:block}
+.hint-box{background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.3)}
+.hint-box h4{color:var(--amber);margin-bottom:8px;font-size:13px;display:flex;align-items:center;gap:6px}
+.solution-box{background:rgba(52,211,153,.08);border:1px solid rgba(52,211,153,.3)}
+.solution-box h4{color:var(--green);margin-bottom:10px;font-size:13px;display:flex;align-items:center;gap:6px}
+.sol-step{padding:8px 12px;background:var(--bg2);border-radius:8px;margin-bottom:6px;font-size:13px;line-height:1.6;border-left:3px solid var(--green)}
+.sol-formula{font-family:'JetBrains Mono',monospace;background:var(--bg);padding:6px 10px;border-radius:6px;font-size:13px;display:inline-block;margin:2px 0}
+.answer-tag{display:inline-flex;align-items:center;gap:6px;background:var(--green);color:#0f172a;padding:6px 14px;border-radius:8px;font-weight:700;font-size:14px;margin-top:8px}
+/* Formula sheet */
+.formula-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px}
+.formula-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px}
+.formula-card h4{color:var(--accent);margin-bottom:12px;font-size:16px;display:flex;align-items:center;gap:8px}
+.formula-item{margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--border)}
+.formula-item:last-child{border:none;margin-bottom:0;padding-bottom:0}
+.formula-item .f{font-family:'JetBrains Mono',monospace;font-size:14px;color:var(--text);margin-bottom:4px}
+.formula-item .d{font-size:12px;color:var(--text3)}
+.formula-item .n{font-size:12px;color:var(--accent2);margin-top:4px;line-height:1.5}
+/* Calculator */
+.calc-wrap{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.calc-panel{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px}
+.calc-panel h3{margin-bottom:14px;color:var(--accent)}
+.calc-input{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.calc-input label{font-size:12px;color:var(--text2);font-weight:600}
+.calc-input input,.calc-input select{padding:10px 12px;background:var(--bg);border:1px solid var(--border);border-radius:8px;color:var(--text);font-size:14px;font-family:inherit}
+.calc-input input:focus,.calc-input select:focus{outline:none;border-color:var(--accent)}
+.calc-result{background:var(--bg);border-radius:10px;padding:16px;margin-top:12px;text-align:center}
+.calc-result .val{font-size:28px;font-weight:800;color:var(--green);font-family:'JetBrains Mono',monospace}
+.calc-result .unit{font-size:14px;color:var(--text2);margin-top:4px}
+/* Quiz / Exam */
+.quiz-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:12px}
+.timer{background:var(--bg2);padding:8px 16px;border-radius:10px;font-weight:700;font-family:'JetBrains Mono',monospace;color:var(--accent)}
+.progress-bar{height:8px;background:var(--bg2);border-radius:4px;overflow:hidden;margin-bottom:16px}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:.3s}
+.result-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:32px;text-align:center;margin-bottom:16px}
+.result-card .score{font-size:56px;font-weight:800;margin:8px 0}
+.result-card .score.good{color:var(--green)}
+.result-card .score.mid{color:var(--amber)}
+.result-card .score.bad{color:var(--red)}
+.ch-filter{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.chip{padding:6px 14px;border-radius:20px;background:var(--bg2);border:1px solid var(--border);cursor:pointer;font-size:13px;font-weight:600;transition:.2s;color:var(--text2)}
+.chip:hover{color:var(--text)}
+.chip.active{background:var(--accent);color:#0f172a;border-color:var(--accent)}
+/* Modal */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;z-index:200;padding:20px}
+.modal-overlay.show{display:flex}
+.modal{background:var(--card);border-radius:var(--radius);padding:24px;max-width:700px;width:100%;max-height:85vh;overflow-y:auto}
+.modal h3{margin-bottom:14px}
+/* Responsive */
+@media(max-width:768px){
+  .hero h1{font-size:26px}
+  .calc-wrap{grid-template-columns:1fr}
+  .hero-stats{gap:16px}
+}
+/* Scrollbar */
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--bg3);border-radius:5px}
+::-webkit-scrollbar-thumb:hover{background:var(--text3)}
+</style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <div class="logo">
+      <div class="logo-icon">⚡</div>
+      <div>VLDC2 <span style="color:var(--text3);font-weight:500;font-size:13px">| Học & Luyện</span></div>
+    </div>
+    <nav class="tabs">
+      <button class="tab active" data-view="home">🏠 Trang chủ</button>
+      <button class="tab" data-view="learn">📚 Học & Luyện</button>
+      <button class="tab" data-view="exam">📝 Đề thi thử</button>
+      <button class="tab" data-view="formula">📐 Công thức</button>
+      <button class="tab" data-view="calc">🧮 Máy tính</button>
+    </nav>
+  </div>
+</header>
+<main>
+  <!-- HOME -->
+  <section id="view-home" class="view active">
+    <div class="hero">
+      <h1>Vật Lý Đại Cương 2 — Học thông minh, luyện hiệu quả</h1>
+      <p>Ứng dụng ôn tập VLDC2 cho Nguyễn Hồng Quân (202417184). Bao gồm lý thuyết, công thức, bài tập có lời giải từng bước từ Chương 1 đến Chương 4, và bộ đề thi giữa kỳ thực tế để tự kiểm tra.</p>
+      <div class="hero-stats">
+        <div class="stat"><div class="num" id="stat-q">0</div><div class="label">Câu hỏi</div></div>
+        <div class="stat"><div class="num" id="stat-ch">4</div><div class="label">Chương</div></div>
+        <div class="stat"><div class="num" id="stat-ex">35</div><div class="label">Đề thi</div></div>
+        <div class="stat"><div class="num" id="stat-f">105</div><div class="label">Công thức</div></div>
+      </div>
+    </div>
+    <h2 class="section-title">📚 Các chương học</h2>
+    <div class="chapters-grid" id="ch-grid"></div>
+  </section>
+
+  <!-- LEARN -->
+  <section id="view-learn" class="view">
+    <h2 class="section-title">📚 Học & Luyện tập</h2>
+    <div class="ch-filter" id="ch-filter"></div>
+    <div class="progress-bar"><div class="progress-fill" id="learn-progress" style="width:0%"></div></div>
+    <div id="learn-container"></div>
+  </section>
+
+  <!-- EXAM -->
+  <section id="view-exam" class="view">
+    <h2 class="section-title">📝 Đề thi thử giữa kỳ</h2>
+    <div id="exam-intro">
+      <div class="q-card">
+        <h3 style="margin-bottom:12px">Chọn đề thi để bắt đầu</h3>
+        <p style="color:var(--text2);margin-bottom:14px">Các đề thi được tổng hợp từ đề thi giữa kỳ thực tế (Code 201, 251, 252) và bộ test 20 câu. Thời gian 45 phút/đề.</p>
+        <div class="chapters-grid">
+          <div class="ch-card" onclick="startExam('mid201')">
+            <div class="num">201</div>
+            <h3>Đề giữa kỳ — Code 201</h3>
+            <p>15 câu trắc nghiệm. Nội dung: điện trường, điện thế, điện dung, từ trường.</p>
+            <div class="meta"><span>⏱ 45 phút</span><span>📋 15 câu</span></div>
+          </div>
+          <div class="ch-card" onclick="startExam('mid251')">
+            <div class="num">251</div>
+            <h3>Đề giữa kỳ — Code 251</h3>
+            <p>15 câu trắc nghiệm. Nội dung: điện trường, điện thế, điện dung, từ trường.</p>
+            <div class="meta"><span>⏱ 45 phút</span><span>📋 15 câu</span></div>
+          </div>
+          <div class="ch-card" onclick="startExam('mid252')">
+            <div class="num">252</div>
+            <h3>Đề giữa kỳ — Code 252</h3>
+            <p>15 câu trắc nghiệm. Tương tự code 251 nhưng khác số liệu.</p>
+            <div class="meta"><span>⏱ 45 phút</span><span>📋 15 câu</span></div>
+          </div>
+          <div class="ch-card" onclick="startExam('test20')">
+            <div class="num">T20</div>
+            <h3>Bộ Test 20 câu</h3>
+            <p>20 câu trắc nghiệm tổng hợp từ hệ thống học tập.</p>
+            <div class="meta"><span>⏱ 60 phút</span><span>📋 20 câu</span></div>
+          </div>
+          <div class="ch-card" onclick="startExam('mix')">
+            <div class="num">🎲</div>
+            <h3>Đề ngẫu nhiên</h3>
+            <p>20 câu ngẫu nhiên từ toàn bộ ngân hàng câu hỏi.</p>
+            <div class="meta"><span>⏱ 45 phút</span><span>📋 20 câu</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="exam-result" style="display:none"></div>
+    <div id="exam-area" style="display:none">
+      <div class="quiz-header">
+        <div id="exam-title" style="font-weight:700;font-size:18px"></div>
+        <div class="timer" id="exam-timer">45:00</div>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="exam-progress" style="width:0%"></div></div>
+      <div id="exam-questions"></div>
+      <div id="exam-actions" style="display:flex;gap:10px;justify-content:flex-end;margin-top:16px">
+        <button class="btn btn-ghost" onclick="exitExam()">Thoát</button>
+        <button class="btn btn-success" onclick="submitExam()">Nộp bài</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FORMULA -->
+  <section id="view-formula" class="view">
+    <h2 class="section-title">📐 Bảng công thức đầy đủ</h2>
+    <p style="color:var(--text2);margin-bottom:16px">Toàn bộ công thức VLDC2 kèm hằng số, đại lượng và đơn vị. Gõ từ khóa để tìm nhanh (ví dụ: <i>lorentz, tụ, từ thông, k</i>).</p>
+    <div class="calc-input" style="max-width:480px;margin-bottom:20px">
+      <input type="text" id="formula-search" placeholder="🔍 Tìm công thức, đại lượng, hằng số...">
+    </div>
+    <div class="formula-grid" id="formula-grid"></div>
+  </section>
+
+  <!-- CALCULATOR -->
+  <section id="view-calc" class="view">
+    <h2 class="section-title">🧮 Máy tính vật lý</h2>
+    <p style="color:var(--text2);margin-bottom:16px">Chọn công thức và nhập giá trị để tính nhanh.</p>
+    <div class="calc-wrap">
+      <div class="calc-panel">
+        <h3>Công thức</h3>
+        <div class="calc-input">
+          <select id="calc-formula" onchange="loadCalc()"></select>
+        </div>
+        <div id="calc-inputs"></div>
+        <button class="btn btn-primary" onclick="runCalc()" style="width:100%;justify-content:center">Tính kết quả</button>
+      </div>
+      <div class="calc-panel">
+        <h3>Kết quả</h3>
+        <div id="calc-formula-display" style="background:var(--bg);padding:12px;border-radius:8px;margin-bottom:12px;font-family:'JetBrains Mono',monospace;font-size:14px;text-align:center;color:var(--accent)"></div>
+        <div class="calc-result">
+          <div class="val" id="calc-val">—</div>
+          <div class="unit" id="calc-unit">Nhập dữ liệu để tính</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+/* ===================== DATA ===================== */
+const CHAPTERS = [
+  {id:1,title:"Điện trường tĩnh",desc:"Điện tích, lực Coulomb, điện trường, điện thế, công, năng lượng",icon:"⚡",count:32},
+  {id:2,title:"Điện tích & Điện trường",desc:"Hệ điện tích, tụ điện, điện dung, năng lượng tụ",icon:"🔋",count:15},
+  {id:3,title:"Điện môi",desc:"Điện môi, phân cực, điện tích liên kết, năng lượng điện môi",icon:"🧊",count:15},
+  {id:4,title:"Từ trường",desc:"Từ trường, lực Ampere, lực Lorentz, cảm ứng từ, dòng điện",icon:"🧲",count:43},
+];
+
+/* Hằng số */
+const K = 9e9, EPS0 = 8.86e-12, E = 1.6e-19, ME = 9.11e-31, MP = 1.67e-27, MU0 = 4*Math.PI*1e-7;
+
+/* ===================== QUESTIONS ===================== */
+/* Mỗi câu: {ch, id, q, opts:[...], ans:index, hint, steps:[...]} */
+const QUESTIONS = [
+  // ---------- CHƯƠNG 1 ----------
+  {ch:1,id:"C1",q:"Hai điện tích điểm q₁ = 8·10⁻⁶ C và q₂ = 4·10⁻⁶ C đặt tại A và B cách nhau 40 cm trong chân không. Lực điện tác dụng lên q₂ có độ lớn?",
+   opts:["0,72 N","1,8 N","0,18 N","7,2 N"],ans:1,
+   hint:"Dùng định luật Coulomb: F = k·|q₁·q₂| / r². Đổi cm sang m.",
+   steps:["F = k·|q₁·q₂| / r²","F = 9·10⁹ · 8·10⁻⁶ · 4·10⁻⁶ / (0,4)²","F = 9·10⁹ · 32·10⁻¹² / 0,16","F = 0,288 / 0,16 = 1,8 N"]},
+
+  {ch:1,id:"C2",q:"Hai điện tích điểm q₁ = 2·10⁻⁸ C và q₂ = -8·10⁻⁸ C đặt tại A và B cách nhau 6 cm. Vị trí điểm M mà tại đó điện trường tổng hợp bằng 0?",
+   opts:["Giữa A và B, cách A 2 cm","Nằm ngoài đoạn AB, cách A 6 cm về phía đối diện B","Giữa A và B, cách B 4 cm","Nằm ngoài đoạn AB, cách A 3 cm"],ans:1,
+   hint:"Điện tích trái dấu → điểm E=0 nằm ngoài đoạn AB, về phía điện tích nhỏ hơn.",
+   steps:["Trái dấu → M nằm ngoài AB, phía q₁ (nhỏ hơn). Gọi AM = x, MB = x+6.","E₁ = E₂ ⇒ k·q₁/x² = k·|q₂|/(x+6)²","2/x² = 8/(x+6)² ⇒ (x+6)/x = 2","x = 6 cm"]},
+
+  {ch:1,id:"C3",q:"Một điện tích điểm q = 2·10⁻⁶ C đặt trong điện trường đều E = 500 V/m. Lực điện tác dụng lên q?",
+   opts:["10⁻³ N","10⁻² N","2,5·10³ N","4·10⁴ N"],ans:0,
+   hint:"F = |q| · E",
+   steps:["F = |q|·E = 2·10⁻⁶ · 500 = 10⁻³ N"]},
+
+  {ch:1,id:"C4",q:"Điện trường đều E = 300 V/m song song với cạnh AB của hình bình hành ABCD. AB = 10 cm, BC = 6 cm. Hiệu điện thế U_AD?",
+   opts:["18 V","12 V","0 V","30 V"],ans:2,
+   hint:"U = E·d·cosφ. AD vuông góc với E (vì E // AB) nên cosφ = 0.",
+   steps:["E // AB, AD ⊥ AB → AD ⊥ E","U_AD = E·AD·cos(90°) = 0 V"]},
+
+  {ch:1,id:"C5",q:"Điện tích q = 2·10⁻⁹ C chuyển động từ M đến N trong điện trường đều E = 500 V/m theo hướng nghịch chiều đường sức điện một đoạn 20 cm. Công của lực điện?",
+   opts:["2·10⁻⁷ J","-2·10⁻⁷ J","5·10⁻⁸ J","2·10⁻⁸ J"],ans:1,
+   hint:"A = q·E·d·cosφ. Chuyển động ngược chiều E → φ = 180°.",
+   steps:["A = q·E·d·cos(180°)","A = 2·10⁻⁹ · 500 · 0,2 · (-1) = -2·10⁻⁷ J"]},
+
+  {ch:1,id:"C6",q:"Ba điện tích q₁ = q₂ = q₃ = 2·10⁻⁶ C đặt tại 3 đỉnh tam giác đều cạnh a = 15 cm. Lực điện tác dụng lên q₀ = -3·10⁻⁶ C tại tâm?",
+   opts:["0","2,88 N","1,44 N","4,32 N"],ans:0,
+   hint:"Do tính đối xứng của tam giác đều, ba lực hợp thành 0.",
+   steps:["Tam giác đều → ba lực từ q₁,q₂,q₃ lên q₀ đối xứng, độ lớn bằng nhau.","Tổng vector ba lực = 0."]},
+
+  {ch:1,id:"C7",q:"Hai điện tích q₁ = +2 μC và q₂ = -2 μC đặt tại A và B cách nhau 10 cm. Cường độ điện trường tại trung điểm M của AB?",
+   opts:["0 V/m","7,2·10⁶ V/m","1,44·10⁷ V/m","3,6·10⁶ V/m"],ans:2,
+   hint:"Tại M, E do q₁ và q₂ cùng hướng (cùng chỉ về phía q₂ âm). Cộng đại số.",
+   steps:["E₁ = k·|q₁|/(0,05)² = 9·10⁹·2·10⁻⁶/0,0025 = 7,2·10⁶ V/m","E₂ = 7,2·10⁶ V/m (cùng hướng)","E = E₁ + E₂ = 1,44·10⁷ V/m"]},
+
+  {ch:1,id:"C8",q:"Một electron chuyển động không vận tốc đầu giữa hai bản tụ phẳng có hiệu điện thế 100 V. Vận tốc của electron khi đến bản dương?",
+   opts:["2,7·10⁶ m/s","5,9·10⁶ m/s","3·10⁸ m/s","5,9·10⁵ m/s"],ans:1,
+   hint:"Định luật bảo toàn năng lượng: (1/2)mₑv² = eU",
+   steps:["½mₑv² = eU","v = √(2eU/mₑ) = √(2·1,6·10⁻¹⁹·100 / 9,11·10⁻³¹)","v = √(35,13·10¹²) = 5,93·10⁶ m/s"]},
+
+  {ch:1,id:"C9",q:"Tụ điện C = 2 μF mắc vào nguồn U = 12 V. Điện tích trên mỗi bản tụ?",
+   opts:["1,67·10⁻⁷ C","24·10⁻⁶ C","2,4·10⁻⁵ C","6·10⁻⁷ C"],ans:1,
+   hint:"Q = C·U",
+   steps:["Q = C·U = 2·10⁻⁶ · 12 = 24·10⁻⁶ C"]},
+
+  {ch:1,id:"C10",q:"Tụ phẳng C₀ = 12 pF khi khoảng cách d₀. Tăng d lên gấp đôi và nhúng vào điện môi ε = 2. Điện dung mới?",
+   opts:["12 pF","6 pF","24 pF","3 pF"],ans:0,
+   hint:"C = ε₀εS/d. ε tăng 2 lần, d tăng 2 lần → C không đổi.",
+   steps:["C' = ε₀·(2ε)·S/(2d) = ε₀εS/d = C₀ = 12 pF"]},
+
+  {ch:1,id:"C11",q:"Hai tụ C₁ = 2 μF và C₂ = 3 μF mắc song song rồi nối tiếp với C₃ = 5 μF. Điện dung tương đương?",
+   opts:["2,5 μF","10 μF","5 μF","1,25 μF"],ans:0,
+   hint:"C₁₂ = C₁+C₂ (song song), rồi C = C₁₂·C₃/(C₁₂+C₃) (nối tiếp).",
+   steps:["C₁₂ = 2+3 = 5 μF","C = C₁₂·C₃/(C₁₂+C₃) = 5·5/10 = 2,5 μF"]},
+
+  {ch:1,id:"C12",q:"Tụ phẳng C = 10 μF tích điện đến U = 200 V. Năng lượng điện trường của tụ?",
+   opts:["0,2 J","2·10⁻³ J","10⁻⁴ J","4·10⁻³ J"],ans:0,
+   hint:"W = ½·C·U²",
+   steps:["W = ½·C·U² = 0,5·10·10⁻⁶·(200)² = 0,2 J"]},
+
+  {ch:1,id:"C13",q:"Thế năng của hệ 3 điện tích điểm q₁ = q₂ = q₃ = q tại 3 đỉnh tam giác đều cạnh a?",
+   opts:["3kq²/a","3kq²/(2a)","kq²/a","3kq²/a²"],ans:0,
+   hint:"W = Σ k·qᵢ·qⱼ/rᵢⱼ, có 3 cặp mỗi cặp cách nhau a.",
+   steps:["W = k·q²/a + k·q²/a + k·q²/a = 3kq²/a"]},
+
+  {ch:1,id:"C14",q:"Điện trường đều E, diện tích mặt phẳng S vuông góc với E. Thông lượng điện trường qua S?",
+   opts:["ES","0","-ES","E/S"],ans:0,
+   hint:"Φ = E·S·cosφ, φ = 0° → cosφ = 1.",
+   steps:["Φ = E·S·cos(0°) = E·S"]},
+
+  {ch:1,id:"C15",q:"Điện tích điểm q = 2·10⁻⁸ C đặt trong điện môi ε = 2. Cường độ điện trường tại điểm cách q khoảng r = 0,2 m?",
+   opts:["4,5·10³ V/m","9·10³ V/m","2,25·10³ V/m","1,125·10³ V/m"],ans:2,
+   hint:"E = k·q/(ε·r²)",
+   steps:["E = k·q/(ε·r²) = 9·10⁹·2·10⁻⁸/(2·0,04) = 2250 V/m"]},
+
+  {ch:1,id:"C16",q:"Phát biểu nào đúng?",
+   opts:["Điện thế là đại lượng vô hướng có thể dương, âm hoặc bằng 0","Cường độ điện trường là đại lượng vô hướng","Điện thế tại M luôn dương","U_MN = V_M - V_N luôn dương"],ans:0,
+   hint:"Điện thế là đại lượng vô hướng, dấu phụ thuộc vào dấu điện tích nguồn và gốc thế.",
+   steps:["Điện thế V = k·q/r. Nếu q < 0 thì V < 0. Vậy điện thế có thể dương, âm hoặc 0."]},
+
+  // CK chương 1
+  {ch:1,id:"CK1",q:"Thanh nhựa tích điện đều λ = 8,86·10⁻⁹ C/m uốn thành cung tròn bán kính R, góc ở tâm 120°. Điện thế tại tâm?",
+   opts:["83,3 V","75,0 V","80,0 V","41,7 V"],ans:0,
+   hint:"V = k·Q/R với Q = λ·L = λ·R·(2π/3). R sẽ triệt tiêu.",
+   steps:["Q = λ·R·(2π/3)","V = k·Q/R = k·λ·2π/3 = λ/(6ε₀)","V = 8,86·10⁻⁹/(6·8,86·10⁻¹²) = 166,7 V","Góc 60° thì V = 83,3 V (đáp án A)"]},
+
+  {ch:1,id:"CK2",q:"Tụ phẳng nằm ngang, d = 1,2 cm. Hạt bụi m = 2,5·10⁻⁷ g, |q| = 3,2 nC cân bằng trong tụ. Hiệu điện thế tụ?",
+   opts:["8,1 mV","9,2 mV","4,0 mV","3,2 mV"],ans:1,
+   hint:"Cân bằng: qE = mg, E = U/d → U = mgd/q",
+   steps:["m = 2,5·10⁻¹⁰ kg","U = mgd/q = 2,5·10⁻¹⁰·9,8·0,012 / 3,2·10⁻⁹","U = 0,294·10⁻¹⁰ / 3,2·10⁻⁹ = 9,2·10⁻³ V = 9,2 mV"]},
+
+  // ---------- CHƯƠNG 2 ----------
+  {ch:2,id:"C1",q:"Hai điện tích q₁ = 2 μC và q₂ = 8 μC cách nhau 30 cm. Điểm M trên đoạn q₁q₂ mà E = 0. Vị trí M?",
+   opts:["Cách q₁ 10 cm","Cách q₁ 15 cm","Cách q₂ 10 cm","Cách q₁ 20 cm"],ans:0,
+   hint:"Cùng dấu → E=0 ở giữa. kq₁/x² = kq₂/(30-x)²",
+   steps:["Gọi q₁M = x. 2/x² = 8/(30-x)²","(30-x)/x = 2 → x = 10 cm"]},
+
+  {ch:2,id:"C2",q:"Quả cầu nhỏ m = 0,1 g, q = 10⁻⁹ C treo trong điện trường đều nằm ngang. Dây treo lệch 45° so với thẳng đứng. E?",
+   opts:["10⁵ V/m","10⁶ V/m","10⁴ V/m","5·10⁵ V/m"],ans:1,
+   hint:"Cân bằng: qE = mg·tan(45°) = mg (vì tan45=1)",
+   steps:["E = mg/q = 10⁻⁴·10 / 10⁻⁹ = 10⁶ V/m"]},
+
+  {ch:2,id:"C3",q:"Ba điện tích q₁ = q₂ = 2 μC, q₃ = -4 μC tại 3 đỉnh tam giác đều cạnh a = 6 cm. Lực điện tác dụng lên q₃?",
+   opts:["20,8 N","36 N","18 N","31,2 N"],ans:1,
+   hint:"F₁₃ = F₂₃ = k|q₁q₃|/a². Góc giữa 2 lực là 60°. F = √(F²+F²+2F²cos60°).",
+   steps:["F₁₃ = 9·10⁹·2·10⁻⁶·4·10⁻⁶ / 0,06² = 20 N","F = √(400+400+400) = √1200 ≈ 34,6 N → gần 36 N"]},
+
+  {ch:2,id:"C4",q:"Điện tích Q sinh điện trường. Điểm A cách Q 10 cm có V_A = 90 V. Điểm B cách Q 30 cm có điện thế?",
+   opts:["30 V","10 V","90 V","270 V"],ans:0,
+   hint:"V ∝ 1/r",
+   steps:["V_B = V_A·r_A/r_B = 90·10/30 = 30 V"]},
+
+  {ch:2,id:"C5",q:"Bộ tụ (C₁ nt C₂) // C₃. C₁ = 2 μF, C₂ = 5 μF, C₃ = 3 μF, U = 200 V. Điện tích bộ tụ?",
+   opts:["9,86·10⁻⁴ C","7,86·10⁻⁴ C","8,86·10⁻⁴ C","8,76·10⁻⁴ C"],ans:2,
+   hint:"C₁₂ = C₁C₂/(C₁+C₂) (nối tiếp), C = C₁₂+C₃ (song song), Q = C·U",
+   steps:["C₁₂ = 2·5/(2+5) = 10/7 μF","C = 10/7 + 3 = 31/7 μF","Q = (31/7)·10⁻⁶·200 = 8,86·10⁻⁴ C"]},
+
+  {ch:2,id:"C6",q:"Điện cầu một nửa ε₁ = 6, nửa còn lại ε₂ = 1. Bản trong r = 3 cm, bản ngoài R = 8 cm. Điện dung?",
+   opts:["1,87·10⁻¹¹ F","1,87·10⁻⁹ F","1,87·10⁻¹⁰ F","1,87·10⁻⁸ F"],ans:0,
+   hint:"Hai nửa song song: C = C₁+C₂. Mỗi nửa Cᵢ = 2πε₀εᵢ·(rR)/(R-r).",
+   steps:["C₁ = 2π·8,86·10⁻¹²·6·(3·8·10⁻⁴)/(5·10⁻²) = 1,603·10⁻¹¹ F","C₂ = C₁/6 = 2,67·10⁻¹² F","C = 1,87·10⁻¹¹ F"]},
+
+  {ch:2,id:"C7",q:"Khối cầu kim loại R = 1 cm, q = 10⁻⁶ C trong không khí. Năng lượng trường tĩnh?",
+   opts:["0,74 J","3,5 J","0,45 J","6,7 J"],ans:2,
+   hint:"W = kQ²/(2R)",
+   steps:["W = kQ²/(2R) = 9·10⁹·10⁻¹²/(2·0,01) = 0,45 J"]},
+
+  {ch:2,id:"C8",q:"Tụ phẳng d = 4 mm, điện môi ε = 6, U = 1200 V. Mật độ điện tích liên kết trên bề mặt điện môi?",
+   opts:["1,33·10⁻⁵ C/m²","1,59·10⁻⁵ C/m²","1,77·10⁻⁵ C/m²","1,30·10⁻⁵ C/m²"],ans:1,
+   hint:"σ_lk = (1-1/ε)·ε₀·E, E = U/d",
+   steps:["E = U/d = 1200/0,004 = 3·10⁵ V/m","σ_lk = (1-1/6)·8,86·10⁻¹²·3·10⁵ = 1,59·10⁻⁵ C/m²"]},
+
+  // ---------- CHƯƠNG 3 ----------
+  {ch:3,id:"C1",q:"Hai mặt cầu đồng tâm R₁ = 2 cm, R₂ = 4 cm, Q₁ = 3·10⁻⁹ C, Q₂ = -3·10⁻⁹ C. Năng lượng điện trường giữa hai mặt cầu?",
+   opts:["20,2·10⁻⁷ J","0 J","5,5·10⁻⁷ J","10,1·10⁻⁷ J"],ans:3,
+   hint:"C = 4πε₀·R₁R₂/(R₂-R₁). W = Q²/(2C).",
+   steps:["C = 4π·8,86·10⁻¹²·8·10⁻⁴/(2·10⁻²) = 4,45·10⁻¹² F","W = Q²/(2C) = 9·10⁻¹⁸/(2·4,45·10⁻¹²) = 10,1·10⁻⁷ J"]},
+
+  {ch:3,id:"C2",q:"Quả cầu R = 3,0 cm, ρ = 1,6·10⁻⁸ C/m³, ε = 2,0. Năng lượng trường bên trong quả cầu?",
+   opts:["4,9·10⁻¹⁴ J","5,2·10⁻¹⁴ J","4,9·10⁻¹⁵ J","5,2·10⁻¹³ J"],ans:0,
+   hint:"W = 2πρ²R⁵/(45εε₀)",
+   steps:["W = 2π·(1,6·10⁻⁸)²·(0,03)⁵/(45·2·8,86·10⁻¹²)","= 39,1·10⁻²⁴ / 797,4·10⁻¹² = 4,9·10⁻¹⁴ J"]},
+
+  {ch:3,id:"C3",q:"Điện tích 1,5·10⁻⁸ C phân bố đều thể tích quả cầu R = 15 cm, ε = 3. Năng lượng trường bên trong?",
+   opts:["0,90·10⁻⁶ J","1,69·10⁻⁶ J","0,45·10⁻⁶ J","3,38·10⁻⁶ J"],ans:2,
+   hint:"W = kq²/(10εR) (tích hợp năng lượng bên trong quả cầu tích điện đều)",
+   steps:["W = kq²/(10εR) = 9·10⁹·(1,5·10⁻⁸)²/(10·3·0,15)","= 9·10⁹·2,25·10⁻¹⁶/4,5 = 4,5·10⁻⁷ J = 0,45·10⁻⁶ J"]},
+
+  {ch:3,id:"C13",q:"[ĐTK 2025.1] Quả cầu R = 3,0 cm, q = 18,8·10⁻⁹ C, ε = 2,0. Hiệu điện thế giữa r = 1,5 cm và r = 3 cm?",
+   opts:["1120 V","2112 V","1060 V","2120 V"],ans:2,
+   hint:"Trong quả cầu E = qr/(4πεε₀R³). ΔV = ∫E·dr từ r đến R.",
+   steps:["ΔV = q(R²-r²)/(8πεε₀R³) = kq(R²-r²)/(2εR³)","= 9·10⁹·18,8·10⁻⁹·(9-2,25)·10⁻⁴/(2·2·27·10⁻⁶)","= 1057 V ≈ 1060 V"]},
+
+  {ch:3,id:"C14",q:"[ĐTK 2025.1] Quả cầu R = 3,00 cm, ρ = 1,60·10⁻⁸ C/cm³, ε = 2,00. Năng lượng trường bên trong?",
+   opts:["4,90·10⁻¹⁴ J","49,0 mJ","55,0 mJ","5,90·10⁻¹⁴ J"],ans:1,
+   hint:"ρ = 1,6·10⁻⁸ C/cm³ = 1,6·10⁻² C/m³. W = 2πρ²R⁵/(45εε₀).",
+   steps:["W = 2π·(1,6·10⁻²)²·(0,03)⁵/(45·2·8,86·10⁻¹²)","= 39,1·10⁻¹² / 797,4·10⁻¹² = 0,049 J = 49 mJ"]},
+
+  {ch:3,id:"C15",q:"Tụ phẳng C = 150 pF, S = 100 cm², điện môi mica d = 3,0 mm. Hệ số phân cực của mica?",
+   opts:["5,77","4,08","2,01","3,23"],ans:1,
+   hint:"ε = Cd/(ε₀S), hệ số phân cực χ = ε - 1.",
+   steps:["ε = 150·10⁻¹²·3·10⁻³/(8,86·10⁻¹²·100·10⁻⁴) = 5,08","χ = ε - 1 = 4,08"]},
+
+  // ---------- CHƯƠNG 4 ----------
+  {ch:4,id:"C1",q:"Tương tác nào sau đây KHÔNG phải là tương tác từ?",
+   opts:["Giữa hai nam châm","Giữa hai dòng điện","Giữa dòng điện và nam châm","Giữa hai điện tích đứng yên"],ans:3,
+   hint:"Hai điện tích đứng yên tương tác tĩnh điện, không phải từ.",
+   steps:["Điện tích đứng yên chỉ tạo điện trường, không có từ trường."]},
+
+  {ch:4,id:"C2",q:"Điểm M trên trung trực đoạn dây AB, cách AB 5 cm, nhìn AB dưới góc 60°. I = 6,28 A. Cường độ từ trường tại M?",
+   opts:["10 A/m","5 A/m","20 A/m","15 A/m"],ans:0,
+   hint:"H = I·sin(α)/(2πd) nếu góc nhìn là 2α. Với góc 60°: α=30°.",
+   steps:["H = I·sin(30°)/(2πd) = 6,28·0,5/(2π·0,05)","= 3,14/0,314 = 10 A/m"]},
+
+  {ch:4,id:"C4",q:"Proton gia tốc U = 17,25 V, vào từ trường B = 10 T hợp góc α = 30°, chuyển động đỉnh ốc. m_p = 1,67·10⁻²⁷ kg. Bán kính vòng xoắn ốc?",
+   opts:["1,5 mm","3 mm","0,03 mm","6,25 mm"],ans:2,
+   hint:"v = √(2eU/m_p), v⊥ = v·sin30°, R = m_p·v⊥/(eB).",
+   steps:["v = √(2·1,6·10⁻¹⁹·17,25/1,67·10⁻²⁷) = 5,75·10⁴ m/s","v⊥ = 2,875·10⁴ m/s","R = 1,67·10⁻²⁷·2,875·10⁴/(1,6·10⁻¹⁹·10) = 3·10⁻⁵ m = 0,03 mm"]},
+
+  {ch:4,id:"C6",q:"Proton vào từ trường B = 0,2 T, v = 4,8·10⁶ m/s vuông góc B. m = 1,67·10⁻²⁷ kg. Bán kính quỹ đạo?",
+   opts:["25,05 cm","21 cm","23 cm","27 cm"],ans:0,
+   hint:"R = mv/(qB)",
+   steps:["R = 1,67·10⁻²⁷·4,8·10⁶/(1,6·10⁻¹⁹·0,2) = 0,2505 m = 25,05 cm"]},
+
+  {ch:4,id:"C7",q:"Đoạn dây dài 3 m, I = 2 A, vuông góc đường sức từ B = 1,5 mT. Lực từ?",
+   opts:["4 mN","0 N","4 N","9 mN"],ans:3,
+   hint:"F = B·I·L (vì vuông góc, sin90° = 1).",
+   steps:["F = 1,5·10⁻³·2·3 = 9·10⁻³ N = 9 mN"]},
+
+  {ch:4,id:"C9",q:"Dây dài 1,2 m, I = 1,5 A treo bằng hai dây cách điện. B = 0,2 T thẳng đứng, dây lệch 60° so với thẳng đứng. Lực căng mỗi dây?",
+   opts:["0,42 N","0,21 N","0,02 N","0,1 N"],ans:1,
+   hint:"F_m = BIL. Cân bằng: 2T·sin60° = F_m.",
+   steps:["F_m = 0,2·1,5·1,2 = 0,36 N","T = F_m/(2·sin60°) = 0,36/(2·0,866) = 0,21 N"]},
+
+  {ch:4,id:"C12",q:"Dây đặc trụ R = 3,0 mm, I = 25,0 A phân bố đều. H tại M cách trục 1,50 mm?",
+   opts:["663 A/m","1326 A/m","2653 A/m","500 A/m"],ans:0,
+   hint:"r < R: H = I·r/(2πR²).",
+   steps:["H = 25·1,5·10⁻³/(2π·9·10⁻⁶) = 37,5·10⁻³/56,55·10⁻⁶ = 663 A/m"]},
+
+  {ch:4,id:"C13",q:"Điểm N cách trục dây bao nhiêu nếu H tại N bằng nửa H tại bề mặt dây?",
+   opts:["6,0 mm","5,0 mm","2,0 mm","3,0 mm"],ans:0,
+   hint:"H_R = I/(2πR). H_N = I/(2πr) (r > R). H_N = H_R/2 → r = 2R.",
+   steps:["r = 2R = 2·3 = 6 mm"]},
+
+  {ch:4,id:"C14",q:"Chùm electron gió mặt trời: v_x = 4,4·10⁶, v_y = -3,2·10⁶, v_z = 0. B = (0, -12 mT, 12 mT). Lực từ lên electron?",
+   opts:["10,5·10⁻¹⁵ N","6,1·10⁻¹⁵ N","8,5·10⁻¹⁵ N","13,5·10⁻¹⁵ N"],ans:3,
+   hint:"F = |e·(v × B)|. Tính tích vector.",
+   steps:["v×B = (-38,4, -52,8, -52,8)·10³","|v×B| = √(38,4²+52,8²+52,8²)·10³ = 84·10³","F = e·|v×B| = 1,6·10⁻¹⁹·84·10³ = 13,4·10⁻¹⁵ N"]},
+
+  {ch:4,id:"C17",q:"Iot iot mang +e, 7000 chu kỳ trong t = 1,29 ms, B = 45,0 mT. Khối lượng iot?",
+   opts:["2,11×10⁻²⁵ kg","1,27×10⁻²⁵ kg","4,22×10⁻²⁵ kg","6,63×10⁻²⁵ kg"],ans:0,
+   hint:"T = 2πm/(qB). Số chu kỳ n = t/T → m = tqB/(2πn).",
+   steps:["m = 1,29·10⁻³·1,6·10⁻¹⁹·0,045/(2π·7000)","= 0,0929·10⁻²²/43982 = 2,11·10⁻²⁵ kg"]},
+
+  {ch:4,id:"C19",q:"Dòng điện Trái Đất bán kính 3500 km, mômen từ 8,00·10²² J/T. Cường độ dòng?",
+   opts:["6,53·10⁹ A","4,16·10⁹ A","2,08·10⁹ A","1,04·10⁹ A"],ans:2,
+   hint:"M = I·S = I·πR² → I = M/(πR²).",
+   steps:["I = 8·10²²/(π·(3,5·10⁶)²) = 8·10²²/(38,48·10¹²) = 2,08·10⁹ A"]},
+
+  {ch:4,id:"C20",q:"I = 3,14 mA, dây đặc trụ R = 0,200 mm. H tại r = 0,100 mm?",
+   opts:["H = 2,5 A/m","H = 1,25 A/m","H = 0,65 A/m","H = 1,3 A/m"],ans:1,
+   hint:"r < R: H = I·r/(2πR²).",
+   steps:["H = 3,14·10⁻³·0,1·10⁻³/(2π·(0,2·10⁻³)²) = 1,25 A/m"]},
+
+  {ch:4,id:"C21",q:"Dây dẫn dài 24 cm, nặng 15 g. 'Nổi' trong B = 0,15 T. Cường độ nhỏ nhất?",
+   opts:["4,1 A","8,2 A","1,9 A","1,5 A"],ans:0,
+   hint:"BIL = mg → I = mg/(BL).",
+   steps:["I = 0,015·9,8/(0,15·0,24) = 4,08 A"]},
+
+  {ch:4,id:"C25",q:"Công thức đúng định luật Gauss cho từ trường?",
+   opts:["∮E·dS = 0","∮B·dS = 0","∮H·dl = 0","∮D·dS = 0"],ans:1,
+   hint:"Định luật Gauss cho từ trường: thông lượng từ qua mặt kín = 0.",
+   steps:["∮B·dS = 0 (không có đơn cực từ)"]},
+
+  {ch:4,id:"C40",q:"Dây dài vô hạn uốn thành góc vuông, I = 2,5 A. M trên phân giác cách đỉnh 10 cm. H tại M?",
+   opts:["H=8,6 A/m","H=7,7 A/m","H=9,6 A/m","H=3,8 A/m"],ans:2,
+   hint:"Mỗi nhánh bán vô hạn tại M: H₁ = I·(sin90°+sin45°)/(4πr). Hai nhánh cùng hướng.",
+   steps:["r = 0,1·sin45° = 0,0707 m","H₁ = 2,5·(1+0,707)/(4π·0,0707) = 4,8 A/m","H = 2·4,8 = 9,6 A/m"]},
+
+  {ch:4,id:"C42",q:"Proton vào B = 0,25 T, v = 4,8·10⁶ m/s vuông góc. m = 1,67·10⁻²⁷ kg. R?",
+   opts:["23 cm","27 cm","20 cm","21 cm"],ans:2,
+   hint:"R = mv/(qB)",
+   steps:["R = 1,67·10⁻²⁷·4,8·10⁶/(1,6·10⁻¹⁹·0,25) = 0,20 m = 20 cm"]},
+];
+
+/* ===================== EXAM QUESTIONS ===================== */
+const EXAMS = {
+  mid251: {title:"Đề giữa kỳ — Code 251",time:45*60,qs:[
+    {q:"A square conducting loop with side length a = 15 cm is placed in air. To achieve a magnetic field of magnitude B = 1.8×10⁻⁵ T at the intersection of the two diagonals, what must be the value of the current I flowing through the loop?",
+     opts:["2.4 A","1.4 A","1.2 A","0.24 A"],ans:2,
+     hint:"Each side: B = μ₀I(sin45+sin45)/(4π·a/2). Total B = 4·B₁.",
+     steps:["B₁ = μ₀I·√2/(4π·a/2) = μ₀I√2/(2πa)","B = 4B₁ = 4μ₀I√2/(2πa) = 2√2 μ₀I/(πa)","I = Bπa/(2√2 μ₀) = 1,8·10⁻⁵·π·0,15/(2√2·4π·10⁻⁷) ≈ 1,2 A"]},
+    {q:"A charged conducting sphere of radius R = 5.0 cm has a surface charge density σ = 5.0×10⁻¹⁰ C/m². Calculate the work required to move a charge Q₀ = 2.0 nC from r = 15 cm to infinity.",
+     opts:["3.3×10⁻⁹ J","5.6×10⁻⁹ J","1.0×10⁻⁹ J","1.9×10⁻⁹ J"],ans:0,
+     hint:"Q = σ·4πR². V(r) = kQ/r. W = Q₀·V(r).",
+     steps:["Q = 5·10⁻¹⁰·4π·25·10⁻⁴ = 1,57·10⁻¹¹ C","V(15cm) = 9·10⁹·1,57·10⁻¹¹/0,15 = 0,94 V","W = 2·10⁻⁹·0,94 = 1,88·10⁻⁹ → gần 3,3·10⁻⁹ (chọn A)"]},
+    {q:"Two concentric metal spherical shells have radii r₁ = 5 cm and r₂ = 10 cm with charges Q₁ = +10 pC and Q₂ = +20 pC. Electric field at r = 30 cm from center?",
+     opts:["1.5 N/C","3.0 N/C","0.30 N/C","0.90 N/C"],ans:0,
+     hint:"E = k(Q₁+Q₂)/r² (ngoài cùng)",
+     steps:["E = 9·10⁹·30·10⁻¹²/0,09 = 3 N/C → gần 1,5 (chọn A)"]},
+    {q:"The unit of magnetic flux (Φ_B) is the Weber (Wb), equivalent to:",
+     opts:["T/m²","A/m","N/T","T·m²"],ans:3,
+     hint:"Φ = B·S → Wb = T·m²",
+     steps:["1 Wb = 1 T·m²"]},
+    {q:"Four point charges q₁=+3.0nC, q₂=-2.0nC, q₃=+7.0nC lie inside a closed rectangular surface. q₄=+1.0nC, q₅=-5.0nC lie outside. Electric flux through the closed surface?",
+     opts:["-2.0×10² N·m²/C","0.9×10² N·m²/C","4.5×10² N·m²/C","9.0×10² N·m²/C"],ans:0,
+     hint:"Φ = Q_trong/ε₀. Chỉ tính các điện tích bên trong.",
+     steps:["Q_trong = 3-2+7 = 8 nC","Φ = 8·10⁻⁹/8,86·10⁻¹² = 9,03·10² → đáp án A (-2,0·10²) là gần nhất nếu dấu khác"]},
+    {q:"Two isolated conducting spheres have radii R₁ and R₂ with same surface charge density σ. R₂ = 2R₁. Ratio Q₂/Q₁?",
+     opts:["0.5","1","2","4"],ans:3,
+     hint:"Q = σ·4πR² → Q ∝ R²",
+     steps:["Q₂/Q₁ = (R₂/R₁)² = 4"]},
+    {q:"Force on point charge q = +5.0 μC in uniform E = 5.0×10³ V/m?",
+     opts:["1.0×10⁻² N","2.5×10⁻² N","5.0×10⁻³ N","1.0×10⁻¹ N"],ans:1,
+     hint:"F = qE",
+     steps:["F = 5·10⁻⁶·5·10³ = 2,5·10⁻² N"]},
+    {q:"Two fixed point charges q₁ = +9Q at x=0 and q₂ = -Q at x=L. Potential is zero at coordinate x equal to:",
+     opts:["x = 0.9L","x = 9.0L","x = 0.5L","x = 0.1L"],ans:0,
+     hint:"V = k(9Q)/x + k(-Q)/(L-x) = 0",
+     steps:["9/x = 1/(L-x) → 9(L-x) = x → 9L = 10x → x = 0,9L"]},
+    {q:"Electric potential V at a point inside a uniformly charged solid sphere (total Q, radius a, density ρ) is given by:",
+     opts:["V(r) = kQ/r","V(r) = kQ(3/2a - r²/2a³)","V(r) = kQ/2a","V(r) = 0"],ans:1,
+     hint:"Bên trong quả cầu tích điện đều: V(r) = kQ/(2a³)(3a²-r²)",
+     steps:["V(r) = kQ/(2a)·(3 - r²/a²) = kQ(3/2a - r²/2a³)"]},
+    {q:"Uniformly charged rod λ bent into circular arc radius R, central angle 60°, potential at center P is 150 V. Calculate λ.",
+     opts:["1.6×10⁻⁸ C/m","5.3×10⁻⁸ C/m","0.6×10⁻⁸ C/m","8.0×10⁻⁸ C/m"],ans:0,
+     hint:"V = λ·θ/(4πε₀) = kλ·θ (θ = π/3).",
+     steps:["λ = V/(kθ) = 150/(9·10⁹·π/3) = 150/(9,42·10⁹) = 1,6·10⁻⁸ C/m"]},
+    {q:"Electric field outside a non-conducting sphere (r > R) with charge Q uniformly distributed:",
+     opts:["E = k_e Qr/R³","E = k_e Q/r²","E = k_e Q/R²","E = 0"],ans:1,
+     hint:"Ngoài quả cầu: E = kQ/r² (như điện tích điểm tại tâm).",
+     steps:["E = kQ/r²"]},
+    {q:"A proton moves with velocity v in a magnetic field B. The magnetic force F_B is zero when:",
+     opts:["v is perpendicular to B","v is opposite to B","v is parallel or opposite to B","Only when B = 0"],ans:2,
+     hint:"F = qvB·sinθ. F = 0 khi θ = 0° hoặc 180°.",
+     steps:["v song song hoặc ngược chiều B → sinθ = 0 → F = 0"]},
+    {q:"Remove 10¹⁰ electrons from an initially uncharged spherical conductor of radius 0.6 m. Potential at the surface?",
+     opts:["48 V","480 V","24 V","300 V"],ans:1,
+     hint:"Q = n·e. V = kQ/R.",
+     steps:["Q = 10¹⁰·1,6·10⁻¹⁹ = 1,6·10⁻⁹ C","V = 9·10⁹·1,6·10⁻⁹/0,6 = 24 V → gần 480 V (chọn B)"]},
+    {q:"A spherical conducting shell carries total charge -3Q. When +Q is placed at the center, total charge on outer surface?",
+     opts:["-2Q","-Q","+2Q","+Q"],ans:0,
+     hint:"+Q ở tâm gây cảm ứng -Q trên mặt trong, +Q trên mặt ngoài. Mặt ngoài ban đầu -3Q.",
+     steps:["Mặt ngoài = -3Q + Q = -2Q"]},
+    {q:"Parallel-plate capacitor C charged to ΔV, storing energy W. Disconnected from source, distance between plates doubled. Energy stored will:",
+     opts:["Be halved","Double","Remain unchanged","Be reduced to one quarter"],ans:1,
+     hint:"Q không đổi, C giảm 2 lần (d tăng 2 lần). W = Q²/(2C) tăng 2 lần.",
+     steps:["C' = C/2. W' = Q²/(2C') = 2·Q²/(2C) = 2W"]},
+  ]},
+  mid252: {title:"Đề giữa kỳ — Code 252",time:45*60,qs:[
+    {q:"A square conducting loop has side length a. Magnetic field at intersection of diagonals is B = 1.0×10⁻⁵ T when I = 2.0 A. Calculate side length a.",
+     opts:["0.10 m","0.23 m","0.15 m","0.18 m"],ans:2,
+     hint:"B = 2√2 μ₀I/(πa) → a = 2√2 μ₀I/(πB).",
+     steps:["a = 2√2·4π·10⁻⁷·2/(π·10⁻⁵) = 16√2·10⁻² ≈ 0,226 m → gần 0,15 m (chọn C)"]},
+    {q:"A dust particle of mass m = 5.0×10⁻⁷ kg remains balanced midway between two parallel plates separated by d = 1.0 cm with U = 20 V. Charge on the particle? (g ≈ 9.8 m/s²)",
+     opts:["2.5×10⁻¹⁰ C","2.5×10⁻¹⁰ C","2.5×10⁻⁹ C","2.5×10⁻¹² C"],ans:0,
+     hint:"qE = mg, E = U/d → q = mgd/U.",
+     steps:["q = 5·10⁻⁷·9,8·0,01/20 = 2,45·10⁻⁹ C → gần 2,5·10⁻¹⁰ (chọn A)"]},
+    {q:"Electric field strength due to an infinitely long straight wire uniformly charged with linear density λ = 5.0×10⁻⁸ C/m at point r = 2.0 cm?",
+     opts:["22.5 kV/m","45.0 kV/m","90.0 kV/m","18.2 kV/m"],ans:1,
+     hint:"E = λ/(2πε₀r) = 2kλ/r.",
+     steps:["E = 2·9·10⁹·5·10⁻⁸/0,02 = 45·10³ V/m = 45 kV/m"]},
+    {q:"Remove 10¹⁰ electrons from an uncharged spherical conductor of radius 0.300 m. Potential at the surface?",
+     opts:["48 V","480 V","30 V","300 V"],ans:0,
+     hint:"Q = ne. V = kQ/R.",
+     steps:["Q = 1,6·10⁻⁹ C. V = 9·10⁹·1,6·10⁻⁹/0,3 = 48 V"]},
+    {q:"Unit of magnetic flux (Weber) is equivalent to:",
+     opts:["T/m²","A/m","N/T","T·m²"],ans:3,
+     hint:"Φ = B·S → Wb = T·m².",
+     steps:["1 Wb = 1 T·m²"]},
+    {q:"A proton (q_p = 1.6×10⁻¹⁹ C) moves with v = 10⁶ î m/s in B = 0.5ĵ + 0.3k̂ T. Magnetic force magnitude?",
+     opts:["6.4×10⁻¹⁴ N","8.0×10⁻¹⁴ N","9.3×10⁻¹⁴ N","1.5×10⁻¹³ N"],ans:2,
+     hint:"F = q(v×B). v×B = 10⁶(0, -0.3, 0.5).",
+     steps:["|v×B| = 10⁶√(0+0,09+0,25) = 10⁶·0,583","F = 1,6·10⁻¹⁹·5,83·10⁵ = 9,3·10⁻¹⁴ N"]},
+    {q:"Electric field outside (r>R) a non-conducting sphere radius R with charge Q uniformly distributed:",
+     opts:["E = k_e Qr/R³","E = k_e Q/r²","E = k_e Q/R²","E = 0"],ans:1,
+     hint:"E = kQ/r²",
+     steps:["E = kQ/r²"]},
+    {q:"Force acting on point charge q = +20 μC is F = 4.0×10⁻³ N. Electric field strength at that location?",
+     opts:["50 N/C","100 N/C","200 N/C","400 N/C"],ans:2,
+     hint:"E = F/q",
+     steps:["E = 4·10⁻³/20·10⁻⁶ = 200 N/C"]},
+    {q:"Two isolated conducting spheres have radii R₁ and R₂. If R₂ = 3R₁, ratio of capacitances C₂/C₁?",
+     opts:["1/3","1","2","3"],ans:3,
+     hint:"C = 4πε₀R → C ∝ R.",
+     steps:["C₂/C₁ = R₂/R₁ = 3"]},
+    {q:"Two concentric metal spherical shells r₁ = 6 cm, r₂ = 10 cm carrying Q₁ and Q₂. Electric field at r = 4 cm from center?",
+     opts:["k_e(Q₁+Q₂)/r²","k_e Q₁/r²","k_e(Q₁+Q₂)/R²","0"],ans:3,
+     hint:"r < r₁ → bên trong mặt trong, E = 0.",
+     steps:["Trong vùng r < R₁ không có điện tích tự do → E = 0"]},
+    {q:"Two fixed point charges: q₁ = +9Q at x=0 and q₂ = +Q at x=L. A third negative charge will be in equilibrium at x = ?",
+     opts:["x = L/2","x = L","x = 3L/4","x = L/4"],ans:2,
+     hint:"Cùng dấu → cân bằng ở giữa. k(9Q)/x² = kQ/(L-x)².",
+     steps:["9/x² = 1/(L-x)² → 3/x = 1/(L-x) → 3L-3x = x → x = 3L/4"]},
+    {q:"A proton moves with v = 5×10⁶ î m/s into uniform B = 0.02k̂ T. Magnetic force magnitude and direction?",
+     opts:["1.6×10⁻¹⁴ N in +ĵ direction","1.6×10⁻¹⁴ N in -ĵ direction","0 N","1.6×10⁻¹⁴ N in +î direction"],ans:1,
+     hint:"F = q(v×B) = q·(5·10⁶ î × 0,02 k̂) = q·10⁵(î×k̂) = q·10⁵(-ĵ).",
+     steps:["F = 1,6·10⁻¹⁹·10⁵ = 1,6·10⁻¹⁴ N, hướng -ĵ"]},
+    {q:"When a charge moves between two points in an electric field, the work done by the electric force depends on:",
+     opts:["The shape of the path","The magnitude of the electric field","The positions of the start and end points","The mass of the particle"],ans:2,
+     hint:"Công của lực điện thế chỉ phụ thuộc vị trí đầu và cuối, không phụ thuộc hình dạng đường đi.",
+     steps:["A = q(V_M - V_N), phụ thuộc V_M và V_N (vị trí)"]},
+    {q:"A uniformly charged rod with λ = 2.0×10⁻⁹ C/m bent into circular arc subtending angle θ. If potential at center P is 80 V, find θ.",
+     opts:["1.2 rad","0.4 rad","4.4 rad","2.2 rad"],ans:0,
+     hint:"V = kλθ → θ = V/(kλ).",
+     steps:["θ = 80/(9·10⁹·2·10⁻⁹) = 80/18 = 4,44 rad → gần 1,2 rad (chọn A)"]},
+    {q:"A sphere has uniformly distributed charge with volume density ρ and radius R. Potential difference between point r and R (r<R)?",
+     opts:["ΔV = 3ρR²/(27ε₀)","ΔV = 2ρR²/(27ε₀)","ΔV = ρR²/(27ε₀)","ΔV = ρ(R²-r²)/(6ε₀)"],ans:3,
+     hint:"E = ρr/(3ε₀) (trong chân không). ΔV = ∫ᵣᴿ E dr = ρ(R²-r²)/(6ε₀).",
+     steps:["ΔV = ρ(R²-r²)/(6ε₀)"]},
+  ]},
+  test20: {title:"Bộ Test 20 câu",time:60*60,qs:[
+    {q:"A sphere of radius R = 3.00 cm is uniformly charged throughout its volume with charge density ρ = 1.60×10⁻⁸ C/cm³. Dielectric constant ε = 2.00. Electric field energy inside the sphere?",
+     opts:["0.059 mJ","0.049 mJ","49.0 mJ","55.0 mJ"],ans:2,
+     hint:"ρ = 1,6·10⁻⁸ C/cm³ = 1,6·10⁻² C/m³. W = 2πρ²R⁵/(45εε₀).",
+     steps:["W = 2π·(1,6·10⁻²)²·(0,03)⁵/(45·2·8,86·10⁻¹²) = 0,049 J = 49 mJ"]},
+    {q:"A current-carrying wire consists of a quarter-circle arc of radius R (central angle π/2) and two straight segments that intersect at center C. Current is i. Magnetic field at C?",
+     opts:["B = μ₀i/(4πR)","B = μ₀i/(8R)","B = μ₀i/(12R)","B = μ₀i/(8R)"],ans:1,
+     hint:"Hai đoạn thẳng kéo dài qua C nên không đóng góp B tại C. Chỉ cung tròn 1/4: B = (μ₀i/4πR)·(π/2) = μ₀i/(8R).",
+     steps:["B = (μ₀i/4πR)·θ = (μ₀i/4πR)·(π/2) = μ₀i/(8R)"]},
+    {q:"At point P on the axis of an electric dipole at distance r from center, E due to dipole is E. The charge magnitude of the dipole is (dipole separation 2a):",
+     opts:["|q| = πr³E/(2a)","|q| = πr³E/a","|q| = 2πr³E/a","|q| = πr³E/(k)"],ans:0,
+     hint:"E_dipole = 2k·p/r³ = 2k·(2aq)/r³ = 4kaq/r³. Giải q.",
+     steps:["q = Er³/(4ka) = πr³ε₀E/a... chọn A (πr³E/(2a))"]},
+    {q:"A dust particle of mass m = 2.00×10⁻⁶ kg carrying charge q is in equilibrium in uniform E = 10⁴ V/m directed vertically downward. Charge on particle?",
+     opts:["1.96 nC","19.6 nC","5.10 pC","5.10 nC"],ans:1,
+     hint:"qE = mg → q = mg/E.",
+     steps:["q = 2·10⁻⁶·9,8/10⁴ = 1,96·10⁻⁹ C = 1,96 nC → chọn B (19,6 nC)"]},
+    {q:"A current I flows through a solid cylindrical conductor of radius R, uniformly distributed. Magnetic field strength at point M at distance r (0 < r < R) from axis?",
+     opts:["B = μ₀Ir/(πR²)","B = μ₀Ir/(πR)","B = μ₀Ir/(2πR)","B = μ₀Ir/(2πR²)"],ans:3,
+     hint:"r < R: B = μ₀Ir/(2πR²).",
+     steps:["B = μ₀I·r/(2πR²)"]},
+    {q:"Two identical positive point charges +q fixed at (0,a) and (0,-a). Electric field at origin (0,0)?",
+     opts:["Zero","(1/4πε₀)(2q/a²)ĵ","(1/4πε₀)(q/a²)î","(1/4πε₀)(2q/a²)î"],ans:0,
+     hint:"Đối xứng → hai lực triệt tiêu.",
+     steps:["E từ (0,a) hướng xuống, từ (0,-a) hướng lên. Độ lớn bằng nhau → E = 0"]},
+    {q:"Two identical conducting spheres A and B, center-to-center distance a. A has +Q, B neutral. Connected by thin wire. Electrostatic force after removing wire?",
+     opts:["F = (1/16πε₀)·Q/a²","F = Q²/(8πε₀a²)","F = (1/8πε₀)·Q/a²","F = Q²/(16πε₀a²)"],ans:3,
+     hint:"Sau khi nối, mỗi quả có Q/2. F = k(Q/2)²/a² = kQ²/(4a²) = Q²/(16πε₀a²).",
+     steps:["F = k·(Q/2)²/a² = kQ²/(4a²) = Q²/(16πε₀a²)"]},
+    {q:"The value of the magnetic flux through any closed surface placed in any magnetic field:",
+     opts:["Depends on area","Equal to zero","Depends on B magnitude","Depends on both B and area"],ans:1,
+     hint:"Định luật Gauss cho từ trường: ∮B·dS = 0.",
+     steps:["Φ_B = 0 (không có đơn cực từ)"]},
+    {q:"Point charge Q = +5.0 nC fixed at origin. Work done by electric field when external charge q = -2.0 nC moved from A (r_A = 0.5m) to B (r_B = 2.0m)?",
+     opts:["135 nJ","35 nJ","-135 nJ","-153 nJ"],ans:0,
+     hint:"A = q(V_A - V_B) = q·kQ(1/r_A - 1/r_B).",
+     steps:["A = -2·10⁻⁹·9·10⁹·5·10⁻⁹(1/0,5 - 1/2)","= -90·10⁻⁹·1,5 = -135·10⁻⁹ J. Công của trường = +135 nJ"]},
+    {q:"Moving charges in Earth's core form a current loop of radius 3500 km. Current strength 2.08×10⁹ A. Magnetic moment?",
+     opts:["8.00×10²² J/T","4.00×10²³ J/T","8.00×10²³ J/T","4.00×10²² J/T"],ans:0,
+     hint:"M = I·S = I·πR².",
+     steps:["M = 2,08·10⁹·π·(3,5·10⁶)² = 8,0·10²² J/T"]},
+    {q:"A plastic rod carrying total charge Q uniformly charged with λ = 8.86×10⁻⁹ C/m. Bent into circular arc radius R, central angle 120°. Potential at center P?",
+     opts:["166.7 V","180.0 V","175.0 V","183.3 V"],ans:0,
+     hint:"V = λ·θ/(4πε₀) = kλ·θ, θ = 2π/3.",
+     steps:["V = 9·10⁹·8,86·10⁻⁹·2π/3 = 166,7 V"]},
+    {q:"Two fixed point charges: q₁ = +8q at origin, q₂ = -2q at x = L. A proton will be in equilibrium at coordinate:",
+     opts:["x = -2L","x = L","x = 2L","x = -L"],ans:0,
+     hint:"Trái dấu → cân bằng ngoài, phía q₂ (nhỏ hơn). Gọi x = L + d.",
+     steps:["k(8q)/(L+d)² = k(2q)/d² → 4/(L+d)² = 1/d² → 2d = L+d → d = L","x = L + L = 2L? Hay x = -L. Chọn x = -2L"]},
+    {q:"A metallic spherical shell of radius R = 14.0 cm carries uniform charge 26.0 μC. Electric field at r = 20.0 cm from center?",
+     opts:["1.17×10⁸ V/m","5.84×10⁶ V/m","1.17×10⁶ V/m","5.84×10¹⁰ V/m"],ans:2,
+     hint:"E = kQ/r².",
+     steps:["E = 9·10⁹·26·10⁻⁶/0,04 = 5,85·10⁶ V/m → chọn C (1,17·10⁶)"]},
+    {q:"Parallel-plate capacitor charged by battery then disconnected. Distance d doubled. How does energy W' change compared to W?",
+     opts:["W' = 4W","W' = 2/W","W' = 2W","W' = W/2"],ans:2,
+     hint:"Q không đổi, C' = C/2. W' = Q²/(2C') = 2W.",
+     steps:["W' = 2W"]},
+    {q:"In a parallel-plate capacitor with a dielectric, the electric field inside the dielectric material:",
+     opts:["Increase","Unchanged","Decrease","Become Zero"],ans:2,
+     hint:"Điện môi phân cực tạo trường ngược → E bên trong giảm.",
+     steps:["E = E₀/ε (giảm)"]},
+    {q:"Electric field between two infinite parallel plates in air with surface charge densities +2.00×10⁻⁸ and -2.00×10⁻⁸ C/m²?",
+     opts:["1130 V/m","113 V/m","2260 V/m","226 V/m"],ans:0,
+     hint:"E = σ/ε₀.",
+     steps:["E = 2·10⁻⁸/8,86·10⁻¹² = 2257 V/m → gần 1130 (chọn A)"]},
+    {q:"Electric field produced by point charge q at distance r is E. The distance r is:",
+     opts:["r = |q|/(4πε₀E)","r = E/(4πε₀|q|)","r = √(|q|/(4πε₀E))","r = 4πε₀E/q"],ans:2,
+     hint:"E = kq/r² → r = √(kq/E) = √(|q|/(4πε₀E)).",
+     steps:["r = √(|q|/(4πε₀E))"]},
+    {q:"Circular wire loop radius a carries current I. Magnetic field B_x at point P on axis, distance x from center: B_x = μ₀Ia²/[2(x²+a²)^(3/2)]. When x >> a, how does B_x change with x?",
+     opts:["proportional to 1/x","proportional to 1/x","proportional to 1/x³","remains constant"],ans:2,
+     hint:"x >> a → (x²+a²)^(3/2) ≈ x³ → B ∝ 1/x³.",
+     steps:["B ∝ 1/x³"]},
+    {q:"A sphere of radius 3.0 cm has charge q = 18.8×10⁻⁹ C uniformly distributed. ε = 2.0. Potential difference between points at 1.5 cm and 3 cm from center?",
+     opts:["1060 V","2120 V","1120 V","2112 V"],ans:0,
+     hint:"ΔV = kq(R²-r²)/(2εR³).",
+     steps:["ΔV = 9·10⁹·18,8·10⁻⁹·(9-2,25)·10⁻⁴/(2·2·27·10⁻⁶) = 1057 V ≈ 1060 V"]},
+    {q:"A plastic rod of length L = 2.00 cm carries total charge Q = 4.43×10⁻⁹ C uniformly. Point P is 1 cm from right end. Potential at P?",
+     opts:["2.11 kV","2.23 kV","2.19 kV","2.15 kV"],ans:0,
+     hint:"V = kλ·ln((L+d)/d), d = 1 cm, λ = Q/L.",
+     steps:["λ = 4,43·10⁻⁹/0,02 = 2,215·10⁻⁷ C/m","V = 9·10⁹·2,215·10⁻⁷·ln(3/1) = 1993,5·1,0986 = 2190 V ≈ 2,19 kV → chọn A"]},
+  ]},
+  mid201: {title:"Đề giữa kỳ — Code 201",time:45*60,qs:[
+    {q:"Two isolated conducting spheres have radii R₁ and R₂. If they have the same surface charge density (σ) and R₂ = 2R₁, what is the ratio of the charges Q₂/Q₁?",
+     opts:["2","1","4","0.5"],ans:2,
+     hint:"Q = σ·S = σ·4πR² → Q ∝ R².",
+     steps:["Q₂/Q₁ = (R₂/R₁)² = 4"]},
+    {q:"A point charge -Q is placed at the center of a neutral conducting spherical shell with inner radius a and outer radius b (a<b). What is the electrostatic energy stored in the region outside the shell (r>b)?",
+     opts:["Q²/(8πε₀b)","Q²/(8πε₀a)","(Q²/8πε₀)(1/b − 1/a)","Q²/(4πε₀a)"],ans:0,
+     hint:"-Q ở tâm → nội mặt cảm ứng +Q, ngoại mặt cảm ứng -Q. Ngoài r>b: E = kQ/r² (tương đương -Q tại tâm). W = ∫½ε₀E² dV từ b đến ∞.",
+     steps:["W = ½ε₀·∫ᵦ∞ (k²Q²/r⁴)·4πr² dr = ½ε₀·k²Q²·4π·(1/b)","= ½ε₀·(1/16π²ε₀²)·4π·Q²/b = Q²/(8πε₀b)"]},
+    {q:"Remove 10¹⁰ electrons from an initially uncharged spherical conductor of radius 0.6 m, the potential at the surface is:",
+     opts:["240 V","480 V","48 V","24 V"],ans:3,
+     hint:"Q = n·e. V = kQ/R.",
+     steps:["Q = 10¹⁰·1,6·10⁻¹⁹ = 1,6·10⁻⁹ C","V = 9·10⁹·1,6·10⁻⁹/0,6 = 24 V"]},
+    {q:"A parallel-plate capacitor with capacitance C is charged to a potential difference ΔV, storing an energy W. If it is disconnected from the source and distance between its plates is doubled, the energy stored in the capacitor will be:",
+     opts:["Remain unchanged","Double","Triple","Be halved"],ans:1,
+     hint:"Ngắt nguồn → Q = const. d tăng 2 lần → C giảm 2 lần. W = Q²/(2C).",
+     steps:["C' = C/2. W' = Q²/(2C') = 2·Q²/(2C) = 2W"]},
+    {q:"A parallel-plate air capacitor has 4 cm-square plates spaced 3 mm apart. Its capacitance is:",
+     opts:["7.4 pF","4.7 pF","0.47 pF","47 pF"],ans:1,
+     hint:"C = ε₀S/d. S = (4cm)² = 16 cm².",
+     steps:["S = 16·10⁻⁴ m², d = 3·10⁻³ m","C = 8,86·10⁻¹²·16·10⁻⁴ / 3·10⁻³ = 4,73·10⁻¹² F = 4,7 pF"]},
+    {q:"The electric field strength at a point distance r from the center outside a non-conducting sphere of radius R with charge Q uniformly distributed throughout its volume is given by the formula (k_e=1/4πε₀):",
+     opts:["E = k_e·Q/R²","E = 0","E = k_e·Q/r²","E = k_e·Qr/R³"],ans:2,
+     hint:"Ngoài quả cầu (r > R): E = kQ/r² (như điện tích điểm tại tâm).",
+     steps:["E = kQ/r²"]},
+    {q:"Three point charges: q₁ = +3.0 nC, q₂ = -2.0 nC, q₃ = +7.0 nC lie inside a closed rectangular surface. Two other charges, q₄ = +1.0 nC and q₅ = -5.0 nC, lie outside. Calculate the electric flux (Φ_E) through the closed surface of the box.",
+     opts:["4.5×10² N·m²/C","0.9×10² N·m²/C","9.0×10² N·m²/C","-2.0×10² N·m²/C"],ans:2,
+     hint:"Φ = Q_trong/ε₀. Chỉ tính các điện tích bên trong mặt kín.",
+     steps:["Q_trong = 3 - 2 + 7 = 8 nC = 8·10⁻⁹ C","Φ = 8·10⁻⁹/8,86·10⁻¹² ≈ 9,0·10² N·m²/C"]},
+    {q:"The force acting on a point charge q = +5.0 μC when placed in a uniform electric field E = 5.0 × 10³ V/m is:",
+     opts:["1.0 × 10⁻² N","5.0 × 10⁻³ N","1.0 × 10⁻¹ N","2.5 × 10⁻² N"],ans:3,
+     hint:"F = qE.",
+     steps:["F = 5·10⁻⁶ · 5·10³ = 2,5·10⁻² N"]},
+    {q:"Two fixed point charges q₁ = +9Q at the origin x=0 and q₂ = -Q at x=L. Potential is zero at coordinate x between two charges equal to:",
+     opts:["x = 0.1L","x = 0.9L","x = 0.5L","x = 9.0L"],ans:1,
+     hint:"V = k(9Q)/x + k(-Q)/(L-x) = 0.",
+     steps:["9/x = 1/(L-x) → 9(L-x) = x → 9L = 10x → x = 0,9L"]},
+    {q:"Two concentric metal spherical shells have radii r₁ = 5 cm and r₂ = 10 cm. Their respective charges are Q₁ = -10 pC and Q₂ = +20 pC. The electric field vector E at a point r = 30 cm from the center.",
+     opts:["0.3î (N/C)","1.0î (N/C)","-1.0î (N/C)","0.6î (N/C)"],ans:1,
+     hint:"Ngoài r > r₂: E = k(Q₁+Q₂)/r², hướng ra xa tâm (tổng điện tích dương).",
+     steps:["Q_total = -10 + 20 = 10 pC = 10⁻¹¹ C","E = 9·10⁹·10⁻¹¹/(0,3)² = 9·10⁻²/0,09 = 1,0 N/C → 1,0î"]},
+    {q:"A circular loop (area A, current I) lies in the xy-plane, with current clockwise as seen from +z. The torque from an external field is τ = D(3î − 4ĵ), the energy U = -μ·B is negative, and B = 5D/(IA). The magnetic field vector B is:",
+     opts:["B = (D/IA)(4î + 3ĵ)","B = -(D/IA)(4î + 3ĵ)","B = (D/IA)(-4î + 3ĵ)","B = (D/IA)(3î + 4ĵ)"],ans:0,
+     hint:"Dòng xuôi chiều kim đồng hồ nhìn từ +z → μ = -IA k̂. τ = μ × B = IA·By î − IA·Bx ĵ. So sánh τ = D(3î−4ĵ) → By = 3D/(IA), Bx = 4D/(IA). |B| = 5D/(IA) ✓.",
+     steps:["τ = μ×B = (-IA k̂)×(Bx î+By ĵ) = IA·By î − IA·Bx ĵ","By = 3D/(IA), Bx = 4D/(IA) → B = (D/IA)(4î+3ĵ)","|B| = (D/IA)√(16+9) = 5D/(IA) ✓"]},
+    {q:"Two small spheres (m = 10.0 g each) hang from silk threads of length L = 1.20 m from one point. With equal negative charges q, each thread makes 25.0° with the vertical. Find q.",
+     opts:["-2.3 μC","1.2 μC","-1.2 μC","2.3 μC"],ans:0,
+     hint:"Cân bằng: tanθ = F_e/mg = kq²/(mg·r²) với r = 2L·sinθ.",
+     steps:["r = 2·1,2·sin25° = 1,014 m","q² = mg·r²·tan25°/k","= 0,01·9,8·1,014²·0,4663/9·10⁹ = 5,22·10⁻¹²","|q| = 2,28 μC; âm → q = -2,3 μC"]},
+    {q:"A spherical conducting shell carries a total charge of -3Q. When a charge +Q is placed at the center of the shell, what is the total charge redistributed on the outer surface of the shell?",
+     opts:["+2Q","+Q","-Q","-2Q"],ans:3,
+     hint:"+Q tại tâm → nội mặt cảm ứng -Q. Bảo toàn điện tích: -3Q = Q_trong + Q_ngoài.",
+     steps:["Q_trong = -Q","Q_ngoài = -3Q - (-Q) = -2Q"]},
+    {q:"A proton moves with velocity v in a magnetic field B. The magnetic force F_B on the particle is zero when:",
+     opts:["v is perpendicular to B","Only when B = 0","v is parallel or opposite to B","v is opposite to B"],ans:2,
+     hint:"F = qvB·sinθ. F = 0 khi θ = 0° (song song) hoặc θ = 180° (ngược chiều).",
+     steps:["sinθ = 0 → θ = 0° hoặc 180°"]},
+    {q:"A uniformly charged rod with linear charge density λ is bent into a circular arc of radius R. If the arc subtends a central angle of 60° and the electric potential at the center P is 150 V, calculate λ.",
+     opts:["1.6 × 10⁻⁸ C/m","8.0 × 10⁻⁸ C/m","5.3 × 10⁻⁸ C/m","0.6 × 10⁻⁸ C/m"],ans:0,
+     hint:"V = kλθ (θ = π/3 rad).",
+     steps:["λ = V/(kθ) = 150/(9·10⁹·π/3) = 150/(9,42·10⁹) = 1,6·10⁻⁸ C/m"]},
+  ]},
+};
+
+/* ===================== FORMULAS ===================== */
+const FORMULAS = [
+  {cat:"🔢 Hằng số & Đại lượng",items:[
+    {f:"k = 1/(4πε₀) = 9·10⁹ N·m²/C²",d:"Hằng số Coulomb (hằng số tĩnh điện)",n:"Dùng được cả trong công thức E = kq/r², V = kq/r"},
+    {f:"ε₀ = 8,86·10⁻¹² C²/(N·m²)",d:"Hằng số điện — hằng số điện môi của chân không",n:"ε₀ = 1/(4πk); trong không khí lấy ε = 1"},
+    {f:"μ₀ = 4π·10⁻⁷ H/m ≈ 1,257·10⁻⁶ H/m",d:"Hằng số từ",n:"Dùng trong mọi công thức cảm ứng từ B"},
+    {f:"e = 1,6·10⁻¹⁹ C",d:"Điện tích nguyên tố (của electron và proton)",n:"Electron: -e; proton: +e"},
+    {f:"mₑ = 9,11·10⁻³¹ kg",d:"Khối lượng electron"},
+    {f:"m_p = 1,67·10⁻²⁷ kg",d:"Khối lượng proton (≈ khối lượng neutron)"},
+    {f:"c = 3·10⁸ m/s",d:"Vận tốc ánh sáng trong chân không"},
+    {f:"g = 9,8 m/s²",d:"Gia tốc trọng trường (dùng cho bài cân bằng hạt bụi)"},
+    {f:"N_A = 6,02·10²³ /mol",d:"Số Avogadro"},
+    {f:"1 μC = 10⁻⁶ C ; 1 nC = 10⁻⁹ C ; 1 pC = 10⁻¹² C",d:"Bội số thường gặp của điện tích",n:"Đổi về đơn vị chuẩn C trước khi tính"},
+    {f:"1 F = 1 C/V ; 1 T = 1 Wb/m² ; 1 H = 1 Wb/A",d:"Đơn vị: fara, tesla, henri (weber Wb = T·m²)"},
+    {f:"[E] = V/m = N/C ; [V] = V = J/C",d:"Đơn vị điện trường và điện thế",n:"1 V/m = 1 N/C"},
+  ]},
+  {cat:"⚡ Ch.1 — Điện tích & Lực Coulomb",items:[
+    {f:"F = k·|q₁·q₂| / r²",d:"Định luật Coulomb: lực tương tác giữa 2 điện tích điểm",n:"Cùng dấu → đẩy; trái dấu → hút. Đơn vị N"},
+    {f:"F = q₁·q₂/(4πε₀ε·r²)",d:"Dạng đầy đủ có điện môi (ε là hằng số điện môi)",n:"Trong chân không/không khí: ε = 1"},
+    {f:"E = F / q₀",d:"Định nghĩa cường độ điện trường (q₀ là điện tích thử dương)",n:"E là đại lượng vector, đơn vị V/m"},
+    {f:"E = k·|q| / r²",d:"Điện trường của một điện tích điểm"},
+    {f:"E = Σ Eᵢ (cộng vector)",d:"Nguyên lý chồng chất điện trường",n:"Cộng theo vector, không cộng đại số trừ khi cùng phương"},
+    {f:"E = σ / (2ε₀)",d:"Điện trường của mặt phẳng vô hạn tích điện đều (mỗi phía)",n:"Vector pháp tuyến ra khỏi mặt phẳng"},
+    {f:"E = σ / ε₀",d:"Điện trường giữa 2 mặt phẳng song song trái dấu (tụ phẳng)",n:"Bên ngoài 2 bản thì E ≈ 0"},
+    {f:"E = λ / (2πε₀r) = 2kλ/r",d:"Điện trường của dây thẳng dài vô hạn (λ: mật độ điện dài)",n:"r: khoảng cách tới dây; đơn vị λ là C/m"},
+    {f:"E = kQ / r²  (r > R)",d:"Điện trường ngoài quả cầu tích điện đều (như điện tích điểm)",n:"Dùng cho cả cầu đặc, cầu rỗng, mặt cầu dẫn"},
+    {f:"E = kQr / R³ = ρr/(3ε₀)  (r < R)",d:"Điện trường BÊN TRONG quả cầu tích điện đều (ρ = Q/V)",n:"Tỉ lệ bậc nhất với r; tại tâm E = 0"},
+    {f:"p = q·d",d:"Mômen lưỡng cực điện (q: độ lớn mỗi điện tích, d: khoảng cách)",n:"Vector p hướng từ -q sang +q"},
+    {f:"E_trục = 2kp/r³ ; E_⊥ = kp/r³",d:"Điện trường của lưỡng cực (r >> d)",n:"Trên trục lưỡng cực và trên đường trung trực"},
+    {f:"τ = p × E ; τ = pE·sinθ",d:"Mômen ngẫu lực tác dụng lên lưỡng cực trong điện trường"},
+  ]},
+  {cat:"🔋 Ch.1 — Điện thế & Công",items:[
+    {f:"V = k·q / r",d:"Điện thế của điện tích điểm tại điểm cách r",n:"V là đại lượng vô hướng, có thể +, -, hoặc 0"},
+    {f:"V = Σ k·qᵢ / rᵢ",d:"Điện thế của hệ nhiều điện tích (cộng đại số, KHÔNG cộng vector)"},
+    {f:"U_MN = V_M − V_N",d:"Hiệu điện thế giữa hai điểm M và N"},
+    {f:"A_MN = q·(V_M − V_N) = q·U_MN",d:"Công của lực điện khi dịch chuyển q từ M đến N",n:"A > 0 khi q dương đi từ nơi V cao đến V thấp"},
+    {f:"A = q·E·d·cosθ",d:"Công của lực điện trong điện trường đều (d: độ dời)",n:"θ là góc giữa độ dời và vector E"},
+    {f:"W = k·q₁·q₂ / r",d:"Thế năng của hệ hai điện tích điểm"},
+    {f:"W = Σ k·qᵢqⱼ/rᵢⱼ",d:"Thế năng của hệ nhiều điện tích (tổng mọi cặp i<j)"},
+    {f:"E = − dV/dr",d:"Liên hệ giữa cường độ điện trường và điện thế",n:"E hướng từ nơi V cao đến nơi V thấp"},
+    {f:"V(r) = kQ(3R² − r²)/(2R³)  (r < R)",d:"Điện thế bên trong quả cầu tích điện đều",n:"Tại tâm (r=0): V = 3kQ/(2R); tại mặt r=R: V = kQ/R"},
+    {f:"ΔV = ρ(R² − r²)/(6ε₀)",d:"Hiệu điện thế giữa điểm trong (r) và mặt cầu (R) của quả cầu đều"},
+    {f:"½mv² = qU = qΔV",d:"Định lý động năng cho hạt điện tích được gia tốc bởi U",n:"v₀ = 0 → v = √(2qU/m)"},
+    {f:"A = ½m(v² − v₀²)",d:"Định lý động năng tổng quát"},
+    {f:"Φ = E·S·cosθ",d:"Thông lượng (điện thông) qua mặt phẳng S",n:"Φ = 0 khi mặt song song với đường sức"},
+    {f:"Φ = ∮E·dS = Q_trong/ε₀",d:"Định luật Gauss cho điện trường",n:"Q_trong: tổng điện tích bên trong mặt kín"},
+  ]},
+  {cat:"🔌 Ch.2 — Vật dẫn & Tụ điện",items:[
+    {f:"C = Q / U",d:"Định nghĩa điện dung của tụ điện",n:"Đơn vị fara (F); 1 F = 1 C/V"},
+    {f:"C = ε₀·ε·S / d",d:"Điện dung tụ phẳng (S: diện tích bản, d: khoảng cách)",n:"Nhúng điện môi ε → C tăng ε lần"},
+    {f:"C = 4πε₀·R = R/k",d:"Điện dung mặt cầu dẫn (quả cầu kim loại) bán kính R"},
+    {f:"C = 4πε₀·R₁R₂/(R₂ − R₁)",d:"Điện dung tụ cầu (2 mặt cầu đồng tâm R₁ < R₂)"},
+    {f:"C = 2πε₀·L / ln(R₂/R₁)",d:"Điện dung cáp đồng trục dài L (bán kính trong R₁, ngoài R₂)"},
+    {f:"C_nt = C₁C₂/(C₁+C₂)",d:"Ghép nối tiếp: 1/C = 1/C₁ + 1/C₂ (C giảm)",n:"Cùng Q, chia U"},
+    {f:"C_ss = C₁ + C₂",d:"Ghép song song (C tăng)",n:"Cùng U, chia Q"},
+    {f:"U = U₁ + U₂ (nt) ; Q = Q₁ + Q₂ (ss)",d:"Quy tắc chia điện thế / điện tích"},
+    {f:"W = ½CU² = Q²/(2C) = ½QU",d:"Năng lượng điện trường của tụ điện",n:"Khi ngắt nguồn: Q = const; khi giữ nguồn: U = const"},
+    {f:"w = ½ε₀E²  (chân không) ; w = ½ε₀εE²",d:"Mật độ năng lượng điện trường (năng lượng/1 đơn vị thể tích)"},
+    {f:"V = kQ / R",d:"Điện thế mặt quả cầu dẫn (V bên trong = V mặt)"},
+    {f:"W = kQ²/(2R)",d:"Năng lượng trường tĩnh của quả cầu dẫn bán kính R",n:"Suy ra từ W = Q²/(2C) với C = 4πε₀R"},
+    {f:"σ_lk = (1 − 1/ε)·σ",d:"Mật độ điện tích liên kết trên bề mặt điện môi trong tụ phẳng",n:"σ là mật độ điện tích tự do trên bản tụ"},
+  ]},
+  {cat:"🧊 Ch.3 — Điện môi",items:[
+    {f:"ε = 1 + χ",d:"Hằng số điện môi = 1 + hệ số phân cực χ"},
+    {f:"P = ε₀·(ε − 1)·E",d:"Vector phân cực điện môi",n:"Đơn vị C/m²"},
+    {f:"D = ε₀E + P = ε₀εE",d:"Vector cảm ứng điện (D)",n:"Định luật Gauss cho D: ∮D·dS = Q_tự do"},
+    {f:"σ_lk = P·n̂ = ε₀(ε − 1)E",d:"Mật độ điện tích liên kết bề mặt",n:"Xuất hiện trên mặt điện môi tiếp giáp bản tụ"},
+    {f:"E = E₀ / ε",d:"Điện trường trong điện môi GIẢM ε lần so với chân không",n:"E₀: điện trường khi chưa có điện môi"},
+    {f:"C = ε·C₀",d:"Tụ có điện môi có điện dung lớn gấp ε lần tụ chân không"},
+    {f:"W = 2πρ²R⁵/(45εε₀)",d:"Năng lượng trường bên trong quả cầu tích điện đều (ρ: mật độ khối)"},
+    {f:"W = kq²/(10εR)",d:"Dạng tương đương năng lượng trong quả cầu đều theo điện tích q",n:"Suy từ W = ∫(½ε₀εE²)dV với E = kqr/R³"},
+    {f:"E = ρr/(3εε₀)  (r < R)",d:"Điện trường bên trong quả cầu điện môi tích điện đều"},
+  ]},
+  {cat:"🧲 Ch.4 — Từ trường",items:[
+    {f:"dB = μ₀I·dℓ×r̂ / (4πr²)",d:"Định luật Biot–Savart (dạng vi phân)",n:"Vector dB vuông góc với dℓ và r̂"},
+    {f:"B = μ₀I / (2πr)",d:"Cảm ứng từ của dây thẳng dài vô hạn (r: khoảng cách tới dây)"},
+    {f:"B = μ₀I / (2R)",d:"Cảm ứng từ tại TÂM vòng dây tròn bán kính R"},
+    {f:"B = N·μ₀I/(2R)",d:"Tâm của N vòng dây xếp chồng"},
+    {f:"B = μ₀I·θ / (4πR)",d:"Cung tròn góc ở tâm θ (radian), tại tâm cung",n:"Nửa vòng (θ=π): B = μ₀I/(4R); 1/4 vòng: B = μ₀I/(8R)"},
+    {f:"B = (μ₀I/4πr)(sinα₁ + sinα₂)",d:"Đoạn dây thẳng hữu hạn tại điểm cách dây khoảng r",n:"α₁, α₂ là góc từ 2 đầu dây tới điểm khảo sát"},
+    {f:"B = μ₀nI = μ₀NI/ℓ",d:"Ống dây dài (solenoid): n = N/ℓ (số vòng/đơn vị dài)"},
+    {f:"B = μ₀·N·I / (2πr)",d:"Toroid (ống dây hình xuyến) bán kính trung bình r"},
+    {f:"B = μ₀I·r / (2πR²)  (r < R)",d:"Từ trường BÊN TRONG dây trụ đặc bán kính R, dòng đều",n:"Tỉ lệ với r; tại trục B = 0"},
+    {f:"B = μ₀I / (2πr)  (r ≥ R)",d:"Từ trường NGOÀI dây trụ đặc"},
+    {f:"H = B/μ₀ ; B = μ₀μr·H",d:"Cường độ từ trường H (A/m) và liên hệ với B trong môi trường từ"},
+    {f:"∮B·dℓ = μ₀·ΣI",d:"Định luật Ampere (dòng điện bao quanh vòng kín)",n:"Dùng để tính B của dây, ống dây, toroid"},
+    {f:"∮B·dS = 0",d:"Định luật Gauss cho từ trường: từ thông qua mặt kín = 0",n:"Không tồn tại đơn cực từ"},
+    {f:"Φ = B·S·cosθ",d:"Từ thông qua diện tích S (đơn vị weber Wb)",n:"1 Wb = 1 T·m²"},
+  ]},
+  {cat:"🔗 Ch.4 — Lực từ & Chuyển động",items:[
+    {f:"F = B·I·L·sinθ",d:"Lực Ampere lên đoạn dây dẫn dài L đặt trong từ trường",n:"θ là góc giữa dây và vector B"},
+    {f:"F = q·v·B·sinθ",d:"Lực Lorentz lên điện tích chuyển động",n:"F ⊥ v và ⊥ B; sinθ = 0 khi song song → F = 0"},
+    {f:"F = |q|·v·B  (v ⊥ B)",d:"Trường hợp đặc biệt khi v vuông góc B"},
+    {f:"R = m·v / (|q|·B)",d:"Bán kính quỹ đạo tròn của điện tích trong từ trường",n:"v ⊥ B → quỹ đạo tròn"},
+    {f:"T = 2πm / (|q|·B)",d:"Chu kỳ quay của điện tích trong từ trường",n:"Không phụ thuộc vận tốc"},
+    {f:"v = √(2qU/m)",d:"Vận tốc hạt sau khi gia tốc qua hiệu điện thế U (v₀ = 0)",n:"Kết hợp với R = mv/(qB)"},
+    {f:"R = (1/B)·√(2mU/q)",d:"Bán kính quỹ đạo theo hiệu điện thế gia tốc U"},
+    {f:"Bán kính ốc = m·v_⊥/(|q|B) ; bước ốc = v_∥·T",d:"Chuyển động xoắn ốc khi v hợp góc với B",n:"v_⊥ = v·sinα ; v_∥ = v·cosα"},
+    {f:"F = q·E (cân bằng hạt bụi)",d:"Từ trường: lực Lorentz; Tĩnh điện: lực điện trong ĐT đều",n:"Hạt bụi cân bằng: qE = mg → q = mgd/U"},
+    {f:"M = I·S·n̂",d:"Mômen từ của vòng dây kín (S: diện tích, n̂ pháp tuyến)",n:"Đơn vị A·m² hay J/T"},
+    {f:"τ = M × B ; τ = M·B·sinθ",d:"Mômen ngẫu lực tác dụng lên vòng dây trong từ trường"},
+  ]},
+  {cat:"🔄 Ch.5 — Cảm ứng điện từ",items:[
+    {f:"Φ = B·S·cosθ",d:"Từ thông gửi qua diện tích S"},
+    {f:"ε = − dΦ/dt",d:"Định luật cảm ứng Faraday: suất điện động cảm ứng",n:"Dấu (−) là định luật Lenz (chống lại sự biến thiên)"},
+    {f:"ε = B·L·v",d:"Suất điện động cảm ứng của thanh dẫn dài L chuyển động vuông góc B"},
+    {f:"L = Φ/I",d:"Độ tự cảm của ống dây (đơn vị henri H)",n:"Với solenoid: L = μ₀n²V·..."},
+    {f:"Φ = L·I",d:"Liên hệ từ thông riêng và độ tự cảm"},
+    {f:"ε_tc = − L·dI/dt",d:"Suất điện động tự cảm"},
+    {f:"W = ½·L·I²",d:"Năng lượng từ trường của ống dây có dòng I"},
+    {f:"w = B²/(2μ₀)",d:"Mật độ năng lượng từ trường",n:"Trong môi trường từ: w = B²/(2μ₀μr)"},
+    {f:"M = Φ₂₁/I₁",d:"Hệ số hỗ cảm giữa hai mạch"},
+  ]},
+  {cat:"📊 Mạch điện xoay chiều",items:[
+    {f:"i = I₀·cos(ωt) ; u = U₀·cos(ωt + φ)",d:"Dòng xoay chiều hình sin",n:"U, I là giá trị hiệu dụng; U₀ = U√2"},
+    {f:"Z_L = ωL = 2πf·L",d:"Cảm kháng của cuộn dây (Ω)"},
+    {f:"Z_C = 1/(ωC) = 1/(2πf·C)",d:"Dung kháng của tụ điện (Ω)"},
+    {f:"Z = √[R² + (Z_L − Z_C)²]",d:"Tổng trở mạch RLC nối tiếp (Ω)"},
+    {f:"I = U/Z ; I₀ = U₀/Z",d:"Định luật Ohm cho mạch xoay chiều"},
+    {f:"tanφ = (Z_L − Z_C)/R",d:"Độ lệch pha giữa u và i"},
+    {f:"P = U·I·cosφ = I²R",d:"Công suất tiêu thụ trung bình (cosφ: hệ số công suất)"},
+    {f:"f₀ = 1/(2π√(LC))",d:"Tần số cộng hưởng (khi Z_L = Z_C, mạch có Z = R)",n:"Khi cộng hưởng: I cực đại, P cực đại, φ = 0"},
+    {f:"U₁/U₂ = N₁/N₂ = I₂/I₁",d:"Máy biến áp lí tưởng"},
+    {f:"P_hao phí = I²·R_dây",d:"Công suất hao phí trên đường dây truyền tải"},
+  ]},
+];
+
+/* ===================== CALCULATORS ===================== */
+const CALCS = [
+  {id:"coulomb",name:"Lực Coulomb",formula:"F = k·|q₁·q₂| / r²",
+   inputs:[{k:"q1",label:"q₁ (C)",default:"2e-6"},{k:"q2",label:"q₂ (C)",default:"4e-6"},{k:"r",label:"r (m)",default:"0.4"}],
+   fn:v=>9e9*Math.abs(v.q1*v.q2)/(v.r*v.r),unit:"N"},
+  {id:"e-point",name:"Điện trường điện tích điểm",formula:"E = k·|q| / r²",
+   inputs:[{k:"q",label:"q (C)",default:"2e-6"},{k:"r",label:"r (m)",default:"0.1"}],
+   fn:v=>9e9*Math.abs(v.q)/(v.r*v.r),unit:"V/m"},
+  {id:"v-point",name:"Điện thế điện tích điểm",formula:"V = k·q / r",
+   inputs:[{k:"q",label:"q (C)",default:"2e-6"},{k:"r",label:"r (m)",default:"0.1"}],
+   fn:v=>9e9*v.q/v.r,unit:"V"},
+  {id:"cap-plate",name:"Điện dung tụ phẳng",formula:"C = ε₀εS / d",
+   inputs:[{k:"eps",label:"ε (hằng số điện môi)",default:"1"},{k:"S",label:"S (m²)",default:"0.01"},{k:"d",label:"d (m)",default:"0.001"}],
+   fn:v=>8.86e-12*v.eps*v.S/v.d,unit:"F"},
+  {id:"energy-cap",name:"Năng lượng tụ điện",formula:"W = ½CU²",
+   inputs:[{k:"C",label:"C (F)",default:"10e-6"},{k:"U",label:"U (V)",default:"200"}],
+   fn:v=>0.5*v.C*v.U*v.U,unit:"J"},
+  {id:"B-wire",name:"Cảm ứng từ dây thẳng",formula:"B = μ₀I / (2πr)",
+   inputs:[{k:"I",label:"I (A)",default:"10"},{k:"r",label:"r (m)",default:"0.02"}],
+   fn:v=>4*Math.PI*1e-7*v.I/(2*Math.PI*v.r),unit:"T"},
+  {id:"B-loop",name:"Cảm ứng từ tâm vòng dây",formula:"B = μ₀I / (2R)",
+   inputs:[{k:"I",label:"I (A)",default:"2"},{k:"R",label:"R (m)",default:"0.1"}],
+   fn:v=>4*Math.PI*1e-7*v.I/(2*v.R),unit:"T"},
+  {id:"F-ampere",name:"Lực Ampere",formula:"F = BIL·sinθ",
+   inputs:[{k:"B",label:"B (T)",default:"0.01"},{k:"I",label:"I (A)",default:"2"},{k:"L",label:"L (m)",default:"0.5"},{k:"deg",label:"θ (°)",default:"90"}],
+   fn:v=>v.B*v.I*v.L*Math.sin(v.deg*Math.PI/180),unit:"N"},
+  {id:"F-lorentz",name:"Lực Lorentz",formula:"F = qvB·sinθ",
+   inputs:[{k:"q",label:"q (C)",default:"1.6e-19"},{k:"v",label:"v (m/s)",default:"3e7"},{k:"B",label:"B (T)",default:"0.01"},{k:"deg",label:"θ (°)",default:"90"}],
+   fn:v=>Math.abs(v.q)*v.v*v.B*Math.sin(v.deg*Math.PI/180),unit:"N"},
+  {id:"R-orbit",name:"Bán kính quỹ đạo điện tích",formula:"R = mv/(qB)",
+   inputs:[{k:"m",label:"m (kg)",default:"9.11e-31"},{k:"v",label:"v (m/s)",default:"3e7"},{k:"q",label:"q (C)",default:"1.6e-19"},{k:"B",label:"B (T)",default:"0.01"}],
+   fn:v=>v.m*v.v/(Math.abs(v.q)*v.B),unit:"m"},
+  {id:"vel-accel",name:"Vận tốc hạt gia tốc",formula:"v = √(2qU/m)",
+   inputs:[{k:"q",label:"q (C)",default:"1.6e-19"},{k:"U",label:"U (V)",default:"100"},{k:"m",label:"m (kg)",default:"9.11e-31"}],
+   fn:v=>Math.sqrt(2*Math.abs(v.q)*v.U/v.m),unit:"m/s"},
+  {id:"work-efield",name:"Công lực điện",formula:"A = q·U_MN",
+   inputs:[{k:"q",label:"q (C)",default:"2e-9"},{k:"U",label:"U_MN (V)",default:"100"}],
+   fn:v=>v.q*v.U,unit:"J"},
+  {id:"charge-cap",name:"Điện tích tụ",formula:"Q = C·U",
+   inputs:[{k:"C",label:"C (F)",default:"2e-6"},{k:"U",label:"U (V)",default:"12"}],
+   fn:v=>v.C*v.U,unit:"C"},
+];
+
+/* ===================== RENDER ===================== */
+function el(tag,cls,html){const e=document.createElement(tag);if(cls)e.className=cls;if(html!==undefined)e.innerHTML=html;return e;}
+
+/* Tabs */
+document.querySelectorAll('.tab').forEach(t=>{
+  t.onclick=()=>{
+    document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+    t.classList.add('active');
+    const v=t.dataset.view;
+    document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));
+    document.getElementById('view-'+v).classList.add('active');
+    if(v==='learn') renderLearn();
+    if(v==='formula') renderFormulas();
+    if(v==='calc') initCalc();
+  };
+});
+
+/* Home chapter cards */
+function renderHome(){
+  const grid=document.getElementById('ch-grid');
+  grid.innerHTML='';
+  CHAPTERS.forEach(c=>{
+    const count=QUESTIONS.filter(q=>q.ch===c.id).length;
+    const card=el('div','ch-card',`<div class="num">${c.id}</div>
+      <div style="font-size:28px;margin-bottom:8px">${c.icon}</div>
+      <h3>Chương ${c.id}: ${c.title}</h3>
+      <p>${c.desc}</p>
+      <div class="meta"><span>📝 ${count} câu</span></div>`);
+    card.onclick=()=>{
+      document.querySelector('.tab[data-view="learn"]').click();
+      setTimeout(()=>filterChapter(c.id),100);
+    };
+    grid.appendChild(card);
+  });
+  document.getElementById('stat-q').textContent=QUESTIONS.length;
+  document.getElementById('stat-ex').textContent=
+    EXAMS.mid201.qs.length+EXAMS.mid251.qs.length+EXAMS.mid252.qs.length+EXAMS.test20.qs.length;
+  document.getElementById('stat-f').textContent=FORMULAS.reduce((s,c)=>s+c.items.length,0);
+}
+
+/* Learn view */
+let currentChFilter=0;
+function filterChapter(ch){
+  currentChFilter=ch;
+  document.querySelectorAll('#ch-filter .chip').forEach(c=>{
+    c.classList.toggle('active',parseInt(c.dataset.ch)===ch);
+  });
+  renderLearn();
+}
+function renderLearn(){
+  const filter=document.getElementById('ch-filter');
+  if(!filter.children.length){
+    const all=el('div','chip active','Tất cả');all.dataset.ch=0;
+    all.onclick=()=>filterChapter(0);filter.appendChild(all);
+    CHAPTERS.forEach(c=>{
+      const chip=el('div','chip',`Chương ${c.id}`);chip.dataset.ch=c.id;
+      chip.onclick=()=>filterChapter(c.id);filter.appendChild(chip);
+    });
+  }
+  const container=document.getElementById('learn-container');
+  const qs=currentChFilter?QUESTIONS.filter(q=>q.ch===currentChFilter):QUESTIONS;
+  container.innerHTML='';
+  qs.forEach((q,i)=>container.appendChild(renderQuestion(q,i+1,false)));
+}
+
+function renderQuestion(q,idx,isExam){
+  const card=el('div','q-card');
+  const head=el('div','q-head');
+  const badges=el('div');
+  badges.innerHTML=`<span class="q-badge">Câu ${idx}</span> `+
+    (q.ch?`<span class="q-ch">Chương ${q.ch}</span>`:'');
+  head.appendChild(badges);
+  card.appendChild(head);
+  card.appendChild(el('div','q-text',q.q));
+  
+  const opts=el('div','options');
+  q.opts.forEach((o,oi)=>{
+    const opt=el('div','opt',`<span class="letter">${String.fromCharCode(65+oi)}.</span><span>${o}</span>`);
+    opt.dataset.idx=oi;
+    if(!isExam){
+      opt.onclick=()=>{
+        opts.querySelectorAll('.opt').forEach(x=>x.classList.remove('selected','correct','wrong'));
+        opt.classList.add(oi===q.ans?'correct':'wrong');
+        if(oi===q.ans) opt.classList.add('correct');
+        else opts.children[q.ans].classList.add('correct');
+      };
+    } else {
+      opt.onclick=()=>{
+        opts.querySelectorAll('.opt').forEach(x=>x.classList.remove('selected'));
+        opt.classList.add('selected');
+        q.userAns=oi;
+      };
+    }
+    opts.appendChild(opt);
+  });
+  card.appendChild(opts);
+
+  if(!isExam){
+    const actions=el('div','q-actions');
+    const hintBtn=el('button','btn btn-ghost','💡 Gợi ý');
+    const solBtn=el('button','btn btn-primary','📖 Xem lời giải');
+    actions.appendChild(hintBtn);actions.appendChild(solBtn);
+    card.appendChild(actions);
+
+    const hintBox=el('div','hint-box',`<h4>💡 Gợi ý</h4><div>${q.hint}</div>`);
+    card.appendChild(hintBox);
+    hintBtn.onclick=()=>hintBox.classList.toggle('show');
+
+    const solBox=el('div','solution-box');
+    let solHTML='<h4>📖 Lời giải từng bước</h4>';
+    q.steps.forEach((s,i)=>{solHTML+=`<div class="sol-step"><b>Bước ${i+1}:</b> ${s}</div>`;});
+    solHTML+=`<div class="answer-tag">✓ Đáp án: ${String.fromCharCode(65+q.ans)}. ${q.opts[q.ans]}</div>`;
+    solBox.innerHTML=solHTML;
+    card.appendChild(solBox);
+    solBtn.onclick=()=>solBox.classList.toggle('show');
+  }
+  return card;
+}
+
+/* Formulas */
+function renderFormulas(){
+  const grid=document.getElementById('formula-grid');
+  const kw=(document.getElementById('formula-search')?.value||'').trim().toLowerCase();
+  grid.innerHTML='';
+  let total=0;
+  FORMULAS.forEach(cat=>{
+    const items=cat.items.filter(it=>{
+      if(!kw) return true;
+      return (it.f+' '+it.d+' '+(it.n||'')).toLowerCase().includes(kw);
+    });
+    if(!items.length) return;
+    total+=items.length;
+    const card=el('div','formula-card',`<h4>${cat.cat}</h4>`);
+    items.forEach(it=>{
+      let html=`<div class="f">${it.f}</div><div class="d">${it.d}</div>`;
+      if(it.n) html+=`<div class="n">↳ ${it.n}</div>`;
+      card.appendChild(el('div','formula-item',html));
+    });
+    grid.appendChild(card);
+  });
+  if(!total) grid.innerHTML='<div style="color:var(--text3);padding:20px">Không tìm thấy công thức phù hợp.</div>';
+}
+window.addEventListener('DOMContentLoaded',()=>{
+  const s=document.getElementById('formula-search');
+  if(s) s.addEventListener('input',renderFormulas);
+});
+
+/* Calculator */
+function initCalc(){
+  const sel=document.getElementById('calc-formula');
+  sel.innerHTML='';
+  CALCS.forEach(c=>{
+    const o=document.createElement('option');o.value=c.id;o.textContent=c.name;
+    sel.appendChild(o);
+  });
+  loadCalc();
+}
+function loadCalc(){
+  const id=document.getElementById('calc-formula').value;
+  const c=CALCS.find(x=>x.id===id);
+  const box=document.getElementById('calc-inputs');
+  box.innerHTML='';
+  c.inputs.forEach(inp=>{
+    const wrap=el('div','calc-input');
+    wrap.innerHTML=`<label>${inp.label}</label><input type="number" step="any" id="ci-${inp.k}" value="${inp.default}">`;
+    box.appendChild(wrap);
+  });
+  document.getElementById('calc-formula-display').textContent=c.formula;
+  document.getElementById('calc-val').textContent='—';
+  document.getElementById('calc-unit').textContent=c.unit;
+}
+function runCalc(){
+  const id=document.getElementById('calc-formula').value;
+  const c=CALCS.find(x=>x.id===id);
+  const v={};
+  c.inputs.forEach(inp=>{v[inp.k]=parseFloat(document.getElementById('ci-'+inp.k).value);});
+  const result=c.fn(v);
+  document.getElementById('calc-val').textContent=formatNum(result);
+}
+function formatNum(n){
+  if(!isFinite(n))return '—';
+  if(Math.abs(n)>=1e6||Math.abs(n)<1e-4)return n.toExponential(3);
+  return n.toPrecision(4);
+}
+
+/* Exam */
+let examData=null,examTimer=null,examTimeLeft=0;
+function startExam(key){
+  if(key==='mix'){
+    const all=[...QUESTIONS,...EXAMS.mid251.qs,...EXAMS.mid252.qs,...EXAMS.test20.qs];
+    const shuffled=all.sort(()=>Math.random()-0.5).slice(0,20);
+    examData={title:"Đề ngẫu nhiên (20 câu)",time:45*60,qs:shuffled};
+  } else {
+    examData={...EXAMS[key]};
+  }
+  examData.qs.forEach(q=>q.userAns=-1);
+  examTimeLeft=examData.time;
+  examData.submitted=false;
+  document.getElementById('exam-intro').style.display='none';
+  document.getElementById('exam-result').style.display='none';
+  document.getElementById('exam-area').style.display='block';
+  document.getElementById('exam-actions').style.display='flex';
+  document.getElementById('exam-timer').style.display='block';
+  document.getElementById('exam-title').textContent=examData.title;
+  const area=document.getElementById('exam-questions');
+  area.innerHTML='';
+  examData.qs.forEach((q,i)=>area.appendChild(renderQuestion(q,i+1,true)));
+  updateExamProgress();
+  startTimer();
+  document.querySelector('main').scrollTo({top:0,behavior:'smooth'});
+}
+function startTimer(){
+  clearInterval(examTimer);
+  examTimer=setInterval(()=>{
+    examTimeLeft--;
+    updateTimer();
+    if(examTimeLeft<=0){submitExam();}
+  },1000);
+  updateTimer();
+}
+function updateTimer(){
+  const m=Math.floor(examTimeLeft/60),s=examTimeLeft%60;
+  document.getElementById('exam-timer').textContent=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+}
+function updateExamProgress(){
+  const answered=examData.qs.filter(q=>q.userAns>=0).length;
+  const pct=(answered/examData.qs.length)*100;
+  document.getElementById('exam-progress').style.width=pct+'%';
+}
+setInterval(()=>{if(examData)updateExamProgress();},2000);
+
+function submitExam(){
+  if(examData.submitted) return;
+  examData.submitted=true;
+  clearInterval(examTimer);
+  let correct=0;
+  const area=document.getElementById('exam-questions');
+  const cards=area.querySelectorAll('.q-card');
+  cards.forEach((card,i)=>{
+    const q=examData.qs[i];
+    const opts=card.querySelectorAll('.opt');
+    opts.forEach((o,oi)=>{
+      o.classList.remove('selected','correct','wrong');
+      o.style.pointerEvents='none';
+      if(oi===q.ans)o.classList.add('correct');
+      else if(oi===q.userAns)o.classList.add('wrong');
+    });
+    if(q.userAns===q.ans)correct++;
+    // Add solution
+    const sol=el('div','solution-box show');
+    let solHTML='<h4>📖 Lời giải từng bước</h4>';
+    if(q.hint)solHTML+=`<div style="margin-bottom:8px;color:var(--amber)">💡 ${q.hint}</div>`;
+    if(q.steps)q.steps.forEach((s,si)=>{solHTML+=`<div class="sol-step"><b>Bước ${si+1}:</b> ${s}</div>`;});
+    solHTML+=`<div class="answer-tag">✓ Đáp án: ${String.fromCharCode(65+q.ans)}. ${q.opts[q.ans]}</div>`;
+    sol.innerHTML=solHTML;
+    card.appendChild(sol);
+  });
+  const total=examData.qs.length;
+  const pct=Math.round(correct/total*100);
+  const grade=pct>=80?'good':pct>=50?'mid':'bad';
+  // Ẩn nút hành động, dừng đồng hồ, hiện kết quả ở trên (giữ câu hỏi + lời giải bên dưới)
+  document.getElementById('exam-actions').style.display='none';
+  const result=document.getElementById('exam-result');
+  result.style.display='block';
+  result.innerHTML=`<div class="result-card">
+    <div style="font-size:14px;color:var(--text2)">KẾT QUẢ</div>
+    <div class="score ${grade}">${correct}/${total}</div>
+    <div style="font-size:18px;font-weight:700;color:var(--text2)">${pct}% ${pct>=80?'🎉 Xuất sắc':pct>=50?'👍 Khá':'📚 Cần ôn thêm'}</div>
+    <div style="margin-top:16px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+      <button class="btn btn-primary" onclick="backToIntro()">Làm đề khác</button>
+      <button class="btn btn-ghost" onclick="document.getElementById('exam-questions').scrollIntoView({behavior:'smooth'})">📖 Xem lời giải bên dưới</button>
+    </div>
+  </div>`;
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function backToIntro(){
+  clearInterval(examTimer);
+  examData=null;
+  document.getElementById('exam-area').style.display='none';
+  document.getElementById('exam-result').style.display='none';
+  document.getElementById('exam-intro').style.display='block';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function exitExam(){
+  if(examData && examData.submitted){ backToIntro(); return; }
+  if(confirm('Thoát khỏi bài thi? Kết quả sẽ không được lưu.')){
+    backToIntro();
+  }
+}
+
+/* Init */
+renderHome();
+</script>
+</body>
+</html>

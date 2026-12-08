@@ -1,0 +1,11 @@
+# --- Thông tin nhạy cảm (token, cookie) ---
+bearer_token.txt
+spcookie.txt
+
+# --- Hệ điều hành ---
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# --- Trình soạn thảo ---
+.vscode/
