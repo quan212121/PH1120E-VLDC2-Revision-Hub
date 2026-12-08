@@ -88,6 +88,7 @@ main{max-width:1280px;margin:0 auto;padding:24px}
 .formula-item .f{font-family:'JetBrains Mono',monospace;font-size:14px;color:var(--text);margin-bottom:4px}
 .formula-item .d{font-size:12px;color:var(--text3)}
 .formula-item .n{font-size:12px;color:var(--accent2);margin-top:4px;line-height:1.5}
+.formula-item .u{font-size:11.5px;color:var(--accent);margin-top:6px;line-height:1.5;background:var(--bg);border-left:2px solid var(--accent);padding:5px 9px;border-radius:0 6px 6px 0}
 /* Calculator */
 .calc-wrap{display:grid;grid-template-columns:1fr 1fr;gap:24px}
 .calc-panel{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px}
@@ -142,6 +143,7 @@ main{max-width:1280px;margin:0 auto;padding:24px}
       <button class="tab active" data-view="home">🏠 Trang chủ</button>
       <button class="tab" data-view="learn">📚 Học & Luyện</button>
       <button class="tab" data-view="exam">📝 Đề thi thử</button>
+      <button class="tab" data-view="focus">🎯 Trọng tâm đề</button>
       <button class="tab" data-view="formula">📐 Công thức</button>
       <button class="tab" data-view="calc">🧮 Máy tính</button>
     </nav>
@@ -226,6 +228,13 @@ main{max-width:1280px;margin:0 auto;padding:24px}
         <button class="btn btn-success" onclick="submitExam()">Nộp bài</button>
       </div>
     </div>
+  </section>
+
+  <!-- EXAM FOCUS -->
+  <section id="view-focus" class="view">
+    <h2 class="section-title">🎯 Trọng tâm công thức cho đề thi</h2>
+    <p style="color:var(--text2);margin-bottom:16px">Tổng hợp các công thức lý thuyết cần để giải trọn vẹn đề giữa kỳ <b>Code 201 / 251 / 252</b> và bộ <b>Test 20 câu</b>. Mỗi công thức đều ghi rõ <b>dùng cho câu nào</b> của đề.</p>
+    <div class="formula-grid" id="focus-grid"></div>
   </section>
 
   <!-- FORMULA -->
@@ -923,6 +932,86 @@ const FORMULAS = [
   ]},
 ];
 
+/* ===================== EXAM FOCUS (trọng tâm 3 đề) ===================== */
+const FOCUS = [
+  {cat:"🔢 Hằng số cần nhớ trước khi làm bài",items:[
+    {f:"k = 9×10⁹ N·m²/C²",d:"Hằng số Coulomb — dùng cho F, E, V của mọi bài về điện tích điểm",u:"Nền tảng của hầu hết các câu"},
+    {f:"ε₀ = 8,86×10⁻¹² C²/(N·m²)",d:"Hằng số điện — dùng cho định luật Gauss, tụ điện, dây tích điện dài",u:"Câu về mật độ điện tích, tụ phẳng, dây"},
+    {f:"μ₀ = 4π×10⁻⁷ H/m",d:"Hằng số từ — có mặt trong mọi công thức tính cảm ứng từ B",u:"Các câu tính B của dòng điện"},
+    {f:"e = 1,6×10⁻¹⁹ C",d:"Điện tích nguyên tố — dùng khi bớt n electron và lực Lorentz lên proton",u:"Code 251/252/201 (bớt electron); lực từ lên proton"},
+    {f:"g = 9,8 m/s²",d:"Gia tốc trọng trường — dùng cho bài cân bằng hạt bụi tích điện",u:"Code 252 – Câu 2; Test – Câu 4"},
+    {f:"1 μC=10⁻⁶C ; 1 nC=10⁻⁹C ; 1 pC=10⁻¹²C ; 1 Wb = 1 T·m²",d:"Đổi đơn vị về chuẩn (C, T·m²) trước khi thay số",u:"Lưu ý ở gần như mọi câu"},
+  ]},
+  {cat:"⚡ Lực Coulomb & cân bằng điện tích",items:[
+    {f:"F = k·|q₁q₂| / r²",d:"Lực tương tác giữa 2 điện tích điểm (cùng dấu đẩy, trái dấu hút)",u:"Nền tảng của mọi bài về lực"},
+    {f:"tanθ = F_e/(mg) với r = 2L·sinθ",d:"Con lắc điện: 2 quả cầu treo cùng một điểm, mỗi dây lệch góc θ",u:"Code 201 – Câu 12 (θ=25°, m=10 g → q ≈ −2,3 μC)"},
+    {f:"k|q₁|/x² = k|q₂|/(L−x)²",d:"Điện tích thứ 3 cân bằng khi 2 điện tích cùng dấu (điểm cân bằng nằm giữa)",u:"Code 252 – Câu 11 (+9Q và +Q → x = 3L/4)"},
+    {f:"k q₁/x + k q₂/(L−x) = 0",d:"Tìm vị trí có điện thế V = 0 giữa 2 điện tích trái dấu",u:"Code 251 – Câu 8; Code 201 – Câu 9 (+9Q, −Q → x = 0,9L)"},
+    {f:"qE = mg với E = U/d  ⇒  q = mgd/U",d:"Hạt bụi tích điện cân bằng lơ lửng giữa 2 bản tụ (lực điện = trọng lực)",u:"Code 252 – Câu 2; Test – Câu 4"},
+  ]},
+  {cat:"🔋 Điện trường E",items:[
+    {f:"E = F/q",d:"Cường độ điện trường từ lực tác dụng lên điện tích thử",u:"Code 252 – Câu 8 (F=4·10⁻³ N, q=20 μC → 200 N/C)"},
+    {f:"E = k|Q|/r²",d:"Điện tích điểm — và mọi điểm NGOÀI quả cầu (đặc hoặc vỏ dẫn)",n:"Tại mặt quả cầu: E = kQ/R²",u:"Code 251 Q11; Code 252 Q7; Code 201 Q6; Test Q13"},
+    {f:"E = kQ·r/R³  (r < R)",d:"Bên TRONG quả cầu tích điện ĐỀU theo thể tích (E tăng dần, E(0)=0)",u:"Dùng tính ΔV trong cầu đặc: Code 252 – Câu 14; Test – Câu 19"},
+    {f:"E = k(Q₁+Q₂)/r²",d:"Điểm NGOÀI nhiều vỏ cầu đồng tâm — coi như toàn bộ điện tích dồn về tâm",u:"Code 251 – Câu 3; Code 201 – Câu 10"},
+    {f:"E = 0",d:"Bên trong vật dẫn / trong vỏ cầu (r < R₁); hoặc do đối xứng triệt tiêu nhau",u:"Code 252 – Câu 10; Test – Câu 6 (2 điện tích đối xứng)"},
+    {f:"E = σ/ε₀  (giữa 2 bản)",d:"Điện trường giữa 2 mặt phẳng vô hạn tích điện trái dấu (mỗi bản riêng: σ/2ε₀)",u:"Test – Câu 16 (±2·10⁻⁸ C/m²)"},
+    {f:"E = λ/(2πε₀r) = 2kλ/r",d:"Dây thẳng dài vô hạn tích điện đều (λ: mật độ điện tích dài)",u:"Code 252 – Câu 3 (λ=5·10⁻⁸, r=2 cm → 45 kV/m)"},
+    {f:"r = √(k|q|/E)",d:"Suy ra khoảng cách r từ công thức E = kq/r²",u:"Test – Câu 17"},
+  ]},
+  {cat:"📍 Điện thế V & công A",items:[
+    {f:"V = kQ/r  (r ≥ R)",d:"Điện thế của điện tích điểm / điểm ngoài quả cầu",u:"Nền tảng"},
+    {f:"V = kQ/R",d:"Điện thế tại MẶT quả cầu dẫn (với Q = ne khi bớt electron)",n:"Trong lòng quả cầu dẫn V không đổi và bằng kQ/R",u:"Code 251 Q13; Code 252 Q4; Code 201 Q3"},
+    {f:"V(r) = kQ(3/2a − r²/2a³)",d:"Điện thế BÊN TRONG quả cầu tích điện đều (0 ≤ r ≤ a)",u:"Code 251 – Câu 9"},
+    {f:"V = kλθ  (θ: rad)",d:"Điện thế tại tâm cung tròn bán kính R tích điện đều (θ: góc ở tâm)",u:"Code 251 Q10; Code 252 Q13; Code 201 Q15; Test Q11"},
+    {f:"V = kλ·ln((L+d)/d)",d:"Điện thế do thanh thẳng dài L tích điện đều tại điểm cách đầu gần đoạn d",u:"Test – Câu 20"},
+    {f:"A = q(V_A − V_B) = kqQ(1/r_A − 1/r_B)",d:"Công của lực điện khi dịch chuyển điện tích giữa 2 điểm",n:"Công chỉ phụ thuộc vị trí đầu–cuối, KHÔNG phụ thuộc đường đi",u:"Test – Câu 9; Code 252 – Câu 12 (tính chất công)"},
+    {f:"A = qU = qEd",d:"Công trong điện trường ĐỀU (U = Ed: hiệu điện thế giữa 2 điểm)",u:"Bài về công và hiệu điện thế"},
+    {f:"W = Q₀·V(r)",d:"Công đưa điện tích Q₀ từ điểm cách tâm đoạn r ra vô cùng",u:"Code 251 – Câu 2"},
+    {f:"ΔV = ρ(R²−r²)/(6ε₀) = kQ(R²−r²)/(2εR³)",d:"Hiệu điện thế giữa điểm trong (r) và mặt (R) của quả cầu tích điện đều",u:"Code 252 – Câu 14; Test – Câu 19"},
+  ]},
+  {cat:"📐 Định luật Gauss & thông lượng",items:[
+    {f:"Φ_E = Q_trong/ε₀",d:"Thông lượng điện qua mặt kín = tổng điện tích BÊN TRONG / ε₀ (ngoài không tính)",u:"Code 251 – Câu 5; Code 201 – Câu 7"},
+    {f:"∮B·dS = 0  ⇒  Φ_B = 0",d:"Định luật Gauss cho từ trường: thông lượng từ qua mặt kín luôn bằng 0",u:"Test – Câu 8"},
+  ]},
+  {cat:"🔩 Vật dẫn",items:[
+    {f:"Q = σ·4πR²",d:"Điện tích quả cầu = mật độ mặt × diện tích ⇒ Q ∝ R²",u:"Code 251 – Câu 6 (Q₂/Q₁ = 4); Code 201 – Câu 1"},
+    {f:"Q = n·e",d:"Điện tích của vật khi bớt/thêm n electron",u:"Code 251 Q13; Code 252 Q4; Code 201 Q3"},
+    {f:"Mặt trong = −Q_tâm ; Mặt ngoài = Q_vỏ + Q_tâm",d:"Hiện tượng cảm ứng + bảo toàn điện tích trong vỏ cầu dẫn",u:"Code 251 – Câu 14; Code 201 – Câu 13 (vỏ −3Q, tâm +Q → ngoài −2Q)"},
+    {f:"W = Q²/(8πε₀b)",d:"Năng lượng điện trường trong vùng ngoài vỏ cầu (r > b)",u:"Code 201 – Câu 2"},
+  ]},
+  {cat:"🔌 Tụ điện & điện dung",items:[
+    {f:"C = ε₀εS/d",d:"Tụ phẳng (S: diện tích bản, d: khoảng cách giữa 2 bản)",u:"Code 201 – Câu 5 (4 cm², 3 mm → 4,7 pF)"},
+    {f:"C = 4πε₀R",d:"Điện dung quả cầu dẫn đơn độc ⇒ C ∝ R",u:"Code 252 – Câu 9 (C₂/C₁ = R₂/R₁ = 3)"},
+    {f:"Q = C·U",d:"Điện tích tích trên tụ",u:"Nền tảng"},
+    {f:"W = Q²/(2C) = ½CU² = ½QU",d:"Năng lượng tụ điện",n:"Ngắt nguồn (Q=const): d tăng 2 lần → C giảm 2 lần → W TĂNG 2 lần. Còn nối nguồn (U=const): W GIẢM",u:"Code 251 – Câu 15; Code 201 – Câu 4; Test – Câu 14"},
+    {f:"1/C_nt = Σ1/Cᵢ ; C_ss = ΣCᵢ",d:"Ghép tụ nối tiếp / song song",u:"Bài về bộ tụ ghép"},
+  ]},
+  {cat:"🧊 Điện môi",items:[
+    {f:"E = E₀/ε",d:"Điện trường trong điện môi GIẢM ε lần so với chân không",u:"Test – Câu 15"},
+    {f:"W = 2πρ²R⁵/(45εε₀)",d:"Năng lượng điện trường BÊN TRONG quả cầu tích điện đều có điện môi ε",u:"Test – Câu 1 (49 mJ)"},
+  ]},
+  {cat:"🧲 Từ trường B (dòng điện)",items:[
+    {f:"B = 2√2·μ₀I/(πa)",d:"Cảm ứng từ tại tâm vòng dây DẪN HÌNH VUÔNG cạnh a",u:"Code 251 – Câu 1; Code 252 – Câu 1"},
+    {f:"B = μ₀Iθ/(4πR)",d:"Cảm ứng từ tại tâm cung tròn bán kính R, góc ở tâm θ (rad)",n:"Đoạn dây thẳng hướng tâm không gây ra B tại tâm",u:"Test – Câu 2 (cung 1/4 → μ₀i/8R)"},
+    {f:"B = μ₀I/(2R)",d:"Cảm ứng từ tại tâm vòng dây TRÒN",u:"Biến thể của cung tròn"},
+    {f:"B = μ₀I·r/(2πR²)  (r < R)",d:"Cảm ứng từ BÊN TRONG dây trụ đặc bán kính R (tăng tuyến tính theo r)",u:"Test – Câu 5"},
+    {f:"B = μ₀I/(2πr)  (r ≥ R)",d:"Cảm ứng từ ngoài dây trụ / dây thẳng dài (giảm dần theo r)",u:"So sánh trong/ngoài dây"},
+    {f:"B = μ₀Ia²/[2(x²+a²)^{3/2}] ≈ μ₀Ia²/(2x³)",d:"Cảm ứng từ trên TRỤC của vòng dây tại khoảng cách x",n:"Khi x ≫ a thì B ∝ 1/x³",u:"Test – Câu 18"},
+    {f:"B = μ₀nI",d:"Cảm ứng từ trong lòng ống dây (n: số vòng trên 1 mét)",u:"Ống dây điện từ"},
+    {f:"1 Wb = 1 T·m²",d:"Đơn vị từ thông (Weber)",u:"Code 251 – Câu 4; Code 252 – Câu 5"},
+  ]},
+  {cat:"🎯 Lực từ, mômen & chuyển động",items:[
+    {f:"F = qv×B ; |F| = qvB·sinθ",d:"Lực Lorentz — phương ⊥ với cả v và B (quy tắc bàn tay trái)",u:"Code 252 – Câu 6, 12"},
+    {f:"F = 0  ⇔  v ∥ B",d:"Lực từ bằng 0 khi vận tốc song song hoặc ngược chiều B (sinθ = 0)",u:"Code 251 – Câu 12; Code 201 – Câu 14"},
+    {f:"R = mv/(qB) ; T = 2πm/(qB)",d:"Quỹ đạo tròn của hạt tích điện chuyển động vuông góc với từ trường",u:"Bài proton/electron chuyển động trong B"},
+    {f:"μ = I·S = IπR²",d:"Mômen từ của dòng điện tròn",u:"Test – Câu 10"},
+    {f:"τ = μ×B  với  μ = I·S·n̂",d:"Mômen ngẫu lực từ tác dụng lên khung dây đặt trong từ trường",u:"Code 201 – Câu 11"},
+    {f:"F = BIl·sinθ",d:"Lực Ampere tác dụng lên đoạn dây dẫn có dòng I",u:"Bài lực từ lên đoạn dây"},
+    {f:"E_lưỡng cực = 2kp/r³ = 4kaq/r³",d:"Điện trường của lưỡng cực điện trên trục, cách tâm đoạn r (p = 2aq)",u:"Test – Câu 3"},
+  ]},
+];
+
 /* ===================== CALCULATORS ===================== */
 const CALCS = [
   {id:"coulomb",name:"Lực Coulomb",formula:"F = k·|q₁·q₂| / r²",
@@ -978,6 +1067,7 @@ document.querySelectorAll('.tab').forEach(t=>{
     document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));
     document.getElementById('view-'+v).classList.add('active');
     if(v==='learn') renderLearn();
+    if(v==='focus') renderFocus();
     if(v==='formula') renderFormulas();
     if(v==='calc') initCalc();
   };
@@ -1107,6 +1197,23 @@ function renderFormulas(){
     grid.appendChild(card);
   });
   if(!total) grid.innerHTML='<div style="color:var(--text3);padding:20px">Không tìm thấy công thức phù hợp.</div>';
+}
+
+/* Exam focus sheet */
+function renderFocus(){
+  const grid=document.getElementById('focus-grid');
+  if(!grid) return;
+  grid.innerHTML='';
+  FOCUS.forEach(cat=>{
+    const card=el('div','formula-card',`<h4>${cat.cat}</h4>`);
+    cat.items.forEach(it=>{
+      let html=`<div class="f">${it.f}</div><div class="d">${it.d}</div>`;
+      if(it.n) html+=`<div class="n">↳ ${it.n}</div>`;
+      if(it.u) html+=`<div class="u">🎯 Dùng cho: ${it.u}</div>`;
+      card.appendChild(el('div','formula-item',html));
+    });
+    grid.appendChild(card);
+  });
 }
 window.addEventListener('DOMContentLoaded',()=>{
   const s=document.getElementById('formula-search');
